@@ -26,20 +26,25 @@
   }
 
   // vídeos: a capa já está na tela; o vídeo só entra depois do load e quando a área aparece
+  var pendentes = [];
+  function destrava() { var l = pendentes; pendentes = []; l.forEach(function (f) { f(); }); }
+  ['touchend', 'click'].forEach(function (ev) { addEventListener(ev, destrava, { passive: true }); });
   function ligaVideos() {
     if (reduz) return;
     d.querySelectorAll('.vf').forEach(function (vf) {
-      var v = vf.querySelector('video'), carregado = false;
+      var v = vf.querySelector('video'), carregado = false, visivel = false;
       if (!v) return;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
       v.addEventListener('playing', function () { vf.classList.add('tocando'); });
-      function toca(sim) {
-        if (sim) {
-          if (!carregado) { v.src = celular ? vf.getAttribute('data-video-cel') : vf.getAttribute('data-video-desk'); carregado = true; }
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-        } else if (carregado) v.pause();
+      function carrega() {
+        if (carregado) return; carregado = true;
+        v.preload = 'auto'; v.src = celular ? vf.getAttribute('data-video-cel') : vf.getAttribute('data-video-desk'); v.load();
       }
-      if (temIO) new IntersectionObserver(function (es) { toca(es[0].isIntersecting); }, { rootMargin: '200px 0px' }).observe(vf);
-      else toca(true);
+      function tenta() { if (!visivel) return; carrega(); var pr = v.play(); if (pr && pr.catch) pr.catch(function () { pendentes.push(tenta); }); }
+      if (temIO) {
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting) carrega(); }, { rootMargin: '1200px 0px' }).observe(vf);
+        new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel) tenta(); else if (carregado) v.pause(); }, { rootMargin: '100px 0px' }).observe(vf);
+      } else { visivel = true; tenta(); }
     });
   }
 

@@ -49,6 +49,7 @@ p{margin:0}
 .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--br);opacity:.92;margin-top:24px;max-width:540px}
 .tit{font-family:var(--tit);font-weight:300;font-size:clamp(30px,3.8vw,56px);line-height:1.08;letter-spacing:-.01em;text-align:center}
 .tit .t1,.tit .t2{display:block;text-wrap:balance}
+@media (min-width:901px){.tit--1l .t1,.tit--1l .t2{display:inline;white-space:nowrap}}
 .tit--centro{text-align:center}
 .sub{font-size:clamp(17px,1.3vw,19px);line-height:1.55;margin-top:18px;max-width:620px}
 .sub--centro{margin-inline:auto;text-align:center}
@@ -152,7 +153,7 @@ html:not(.js) .b3d__tela,.sem3d .b3d__tela{display:none}
 .faixa{min-height:min(86svh,800px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--br);padding:110px 0}
 .faixa__veu{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,rgba(6,24,18,.5),rgba(6,24,18,.72))}
 .faixa__in{position:relative;display:flex;flex-direction:column;align-items:center}
-.faixa .tit{color:var(--br);white-space:nowrap;font-size:clamp(25px,6vw,64px)}
+.faixa .tit{color:var(--br);white-space:nowrap}
 .faixa .sub{max-width:600px;opacity:.94}
 .faixa .ctas{justify-content:center}
 

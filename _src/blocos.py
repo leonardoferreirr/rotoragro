@@ -19,14 +19,14 @@ def foto(nome, alt, sizes, larguras=(480, 720), tipo="card", cls="", lazy=True, 
 
 def perguntas_html(faq, forte="Perguntas", leve="frequentes"):
     itens = "".join(f'<details class="pg"><summary><h3>{q}</h3><span class="pg__mais" aria-hidden="true"></span></summary><div class="pg__r"><p>{r}</p></div></details>' for q, r in faq)
-    return f'<section class="secao secao--branca" id="perguntas"><div class="wrap estreito">{tit(forte, leve)}<div class="pgs">{itens}</div></div></section>'
+    return f'<section class="secao secao--branca" id="perguntas"><div class="wrap estreito">{tit(forte, leve, cls="tit tit--1l")}<div class="pgs">{itens}</div></div></section>'
 
 
 def video_fundo(cls=""):
     """Vídeo da lavoura: a capa entra como imagem (é o que pinta primeiro) e o vídeo só carrega depois do load."""
     return f'''<div class="vf {cls}" data-video-desk="/assets/video/lavoura-1600.mp4" data-video-cel="/assets/video/lavoura-vertical.mp4">
 <picture><source media="(max-width:700px)" srcset="/assets/img/lavoura-inicio-vertical.webp"><img class="vf__capa" src="/assets/img/lavoura-inicio-1600.webp" width="1600" height="900" alt="" {"fetchpriority=high" if cls == "vf--abertura" else "loading=lazy decoding=async"}></picture>
-<video class="vf__video" muted playsinline loop preload="none" aria-hidden="true"></video></div>'''
+<video class="vf__video" muted autoplay playsinline webkit-playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video></div>'''
 
 
 def chamada(forte, leve, texto, contexto):
@@ -87,14 +87,14 @@ def servicos():
     cards = "".join(f'''<a class="card" href="{u}" style="--i:{i}"><div class="card__foto">{foto(n, alt, "(max-width:900px) 88vw, 300px")}</div>
 <div class="card__txt"><h3>{t}</h3><p>{d}</p><span class="card__mais">Saber mais {SETA}</span></div></a>''' for i, (n, t, d, u, alt) in enumerate(SERVICOS))
     return f'''<section class="secao" id="servicos"><div class="wrap servicos">
-<div class="servicos__tit">{tit("O que a gente", "conserta")}<p class="sub">Drone, bateria e sistema de pulverização{", " + REVENDA if REVENDA else ""}. Você manda o problema e a gente diz o que é.</p>{btn("Falar com a oficina", zap_link("servicos"), "escuro", "zap")}</div>
+<div class="servicos__tit">{tit("O que a gente", "conserta", cls="tit tit--1l")}<p class="sub">Drone, bateria e sistema de pulverização{", " + REVENDA if REVENDA else ""}. Você manda o problema e a gente diz o que é.</p>{btn("Falar com a oficina", zap_link("servicos"), "escuro", "zap")}</div>
 <div class="pilha">{cards}</div></div></section>'''
 
 
 def como():
     itens = "".join(f'''<li class="passo rv" style="--i:{i}"><div class="passo__o">{o_helice(-i * 45, "passo__svg")}</div><span class="passo__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(PASSOS))
     return f'''<section class="secao paralaxe como" id="como"><div class="paralaxe__foto">{foto("oficina", "", "100vw", (900, 1600), "largo", w=1600, h=1000)}</div><div class="paralaxe__veu"></div>
-<div class="wrap como__in">{tit("Do chamado", "à entrega")}<ol class="passos">{itens}</ol></div></section>'''
+<div class="wrap como__in">{tit("Do chamado", "à entrega", cls="tit tit--1l")}<ol class="passos">{itens}</ol></div></section>'''
 
 
 def bateria3d(titulo=True):
@@ -113,7 +113,7 @@ def bateria3d(titulo=True):
 
 def revisao():
     return f'''<section class="faixa paralaxe" id="revisao"><div class="paralaxe__foto">{foto("bicos", "", "100vw", (900, 1600), "largo", w=1600, h=1000)}</div><div class="faixa__veu"></div>
-<div class="wrap faixa__in">{tit("Revisão", "antes da safra")}
+<div class="wrap faixa__in">{tit("Revisão", "antes da safra", cls="tit tit--1l")}
 <p class="sub sub--centro">Na entressafra o drone está parado e a revisão não atrapalha o trabalho. É a hora de trocar o que está gasto, calibrar a pulverização e testar as baterias.</p>
 <div class="ctas">{btn("Agendar a revisão", zap_link("revisao"), "lima", "zap")}</div></div></section>'''
 

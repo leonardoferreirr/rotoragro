@@ -99,7 +99,7 @@ DESC_ORG = "Oficina de manutenção de drones agrícolas de pulverização e de 
 
 def org_schema():
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": ORG_ID, "name": "Rotor Agro", "alternateName": ["Rotoragro", "rotoragro"],
-         "url": DOMINIO + "/", "logo": DOMINIO + "/assets/img/icone-180.png", "image": DOMINIO + "/assets/img/og-image.jpg",
+         "url": DOMINIO + "/", "logo": DOMINIO + "/assets/img/icone-180.png", "image": DOMINIO + "/assets/img/og-rotoragro.jpg",
          "description": DESC_ORG, "sameAs": [INSTAGRAM], "priceRange": "Sob orçamento",
          "knowsAbout": ["Manutenção de drones agrícolas", "Conserto de drone de pulverização", "Teste e conserto de bateria de drone", "Revisão de drone antes da safra", "DJI Agras", "XAG"]}
     if WHATSAPP:
@@ -192,7 +192,7 @@ def pagina(titulo, desc, corpo, rota="/", extra_ld="", robots=None, casca=True, 
 <meta name="theme-color" content="{VE}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Rotor Agro">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{DOMINIO}{rota}">
-<meta property="og:image" content="{DOMINIO}/assets/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{DOMINIO}/assets/img/og-rotoragro.jpg"><meta property="og:image:secure_url" content="{DOMINIO}/assets/img/og-rotoragro.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Drone agrícola sobre a lavoura com a marca Rotor Agro"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/assets/img/icone.svg"><link rel="apple-touch-icon" href="/assets/img/icone-180.png">
 <link rel="preload" href="/assets/fonts/archivo-exp-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-300.woff2" as="font" type="font/woff2" crossorigin>
