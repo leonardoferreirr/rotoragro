@@ -6,8 +6,9 @@ N_QUADROS = len(list((RAIZ / "assets/quadros/d").glob("*.webp")))
 
 
 def tit(forte, leve="", tag="h2", cls="tit"):
-    """Título no desenho do logo: a parte forte em seminegrito e a leve na cor de destaque, como ROTOR e AGRO."""
-    return f'<{tag} class="{cls}">{forte}{" <span class=leve>" + leve + "</span>" if leve else ""}</{tag}>'
+    """Título no desenho do logo, sempre em duas linhas: a parte forte em cima e a leve embaixo, na cor de destaque."""
+    t2 = f' <span class="t2 leve">{leve}</span>' if leve else ""
+    return f'<{tag} class="{cls}"><span class="t1">{forte}</span>{t2}</{tag}>'
 
 
 def foto(nome, alt, sizes, larguras=(480, 720), tipo="card", cls="", lazy=True, w=720, h=900):
@@ -93,27 +94,26 @@ def servicos():
 def como():
     itens = "".join(f'''<li class="passo rv" style="--i:{i}"><div class="passo__o">{o_helice(-i * 45, "passo__svg")}</div><span class="passo__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>''' for i, (t, d) in enumerate(PASSOS))
     return f'''<section class="secao paralaxe como" id="como"><div class="paralaxe__foto">{foto("oficina", "", "100vw", (900, 1600), "largo", w=1600, h=1000)}</div><div class="paralaxe__veu"></div>
-<div class="wrap como__in">{tit("Do chamado", "à entrega", cls="tit tit--centro")}<ol class="passos">{itens}</ol></div></section>'''
+<div class="wrap como__in">{tit("Do chamado", "à entrega")}<ol class="passos">{itens}</ol></div></section>'''
 
 
 def bateria3d(titulo=True):
     """A bateria em 3D: desenho técnico que vira peça sólida no scroll, com os rótulos do que o teste olha."""
     lis = "".join(f'<li class="rv" style="--i:{i}"><span>0{i + 1}</span><div><b>{t}</b> {d}</div></li>' for i, (t, d) in enumerate(SINAIS))
     rot = [("leds", "Indicadores de carga"), ("celulas", "Células"), ("conector", "Conector"), ("carcaca", "Carcaça")]
-    return f'''<section class="b3d" id="baterias"><div class="wrap b3d__in">
+    return f'''<section class="b3d" id="baterias"><div class="wrap b3d__cab">{tit("Bateria é a peça", "que mais se gasta") if titulo else ""}
+<p class="sub sub--centro">Cada carga consome um pouco das células. Antes de comprar uma bateria nova, vale testar a que você tem. Três sinais de que ela está no fim:</p></div><div class="wrap b3d__in">
 <div class="b3d__palco"><canvas class="b3d__tela" aria-label="Bateria de drone agrícola em 3D, desenhada como projeto técnico e depois montada" role="img"></canvas>
 {"".join(f'<span class="b3d__rot" data-k="{k}"><i></i>{t}</span>' for k, t in rot)}
 <img class="b3d__reserva" src="/assets/img/fotos/bateria-card-720.webp" width="720" height="900" alt="Bateria de drone agrícola em teste na oficina" loading="lazy" decoding="async"></div>
-<div class="b3d__txt">{tit("Bateria é a peça que", "mais se gasta") if titulo else ""}
-<p class="sub">Cada carga consome um pouco das células. Antes de comprar uma bateria nova, vale testar a que você tem. Três sinais de que ela está no fim:</p>
-<ul class="sinais">{lis}</ul>
+<div class="b3d__txt"><ul class="sinais">{lis}</ul>
 <div class="ctas">{btn("Testar minhas baterias", zap_link("baterias"), "lima", "zap")}{btn("Como é o teste", "/conserto-de-bateria-de-drone", "linha")}</div></div>
 </div></section>'''
 
 
 def revisao():
     return f'''<section class="faixa paralaxe" id="revisao"><div class="paralaxe__foto">{foto("bicos", "", "100vw", (900, 1600), "largo", w=1600, h=1000)}</div><div class="faixa__veu"></div>
-<div class="wrap faixa__in">{tit("Revisão", "antes da safra", cls="tit tit--centro")}
+<div class="wrap faixa__in">{tit("Revisão", "antes da safra")}
 <p class="sub sub--centro">Na entressafra o drone está parado e a revisão não atrapalha o trabalho. É a hora de trocar o que está gasto, calibrar a pulverização e testar as baterias.</p>
 <div class="ctas">{btn("Agendar a revisão", zap_link("revisao"), "lima", "zap")}</div></div></section>'''
 
@@ -122,7 +122,7 @@ def modelos():
     cards = "".join(f'''<figure class="dr"><div class="dr__foto"><img src="/assets/img/drones/{d['slug']}.webp" width="720" height="540" alt="Drone {e(d['nome'])}" loading="lazy" decoding="async"></div>
 <figcaption><b>{e(d['nome'].split(' ', 1)[1] if d['nome'].startswith('DJI') else d['nome'].split(' ', 1)[1])}</b><span>{'DJI' if d['nome'].startswith('DJI') else 'XAG'}</span></figcaption></figure>''' for d in DRONES if d["slug"] != "agras-t50-voo")
     outros = [m for m in MODELOS if not any(m.endswith(d["nome"].split(" ", 1)[1]) for d in DRONES)]
-    return f'''<section class="secao" id="modelos"><div class="wrap">{tit("Drones que", "a gente atende", cls="tit tit--centro")}
+    return f'''<section class="secao" id="modelos"><div class="wrap">{tit("Drones que", "a gente atende")}
 <p class="sub sub--centro">Drones de pulverização da DJI e da XAG{", " + REVENDA if REVENDA else ""}, com as baterias e os carregadores de cada modelo. Também atendemos {", ".join(outros[:-1])} e {outros[-1]}.</p></div>
 <div class="vitrine" aria-label="Fotos de alguns drones atendidos"><div class="vitrine__trilho"><div class="vitrine__grupo">{cards}</div><div class="vitrine__grupo" aria-hidden="true">{cards}</div></div></div></section>'''
 

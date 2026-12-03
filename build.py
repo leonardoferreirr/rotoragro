@@ -16,8 +16,8 @@ import drone
 # Tudo que depende do cliente fica aqui. Enquanto INDEXAR for False, o site fica fora do Google.
 DOMINIO = "https://www.rotoragro.com.br"
 INDEXAR = False            # ligar quando entrarem cidade, WhatsApp e as confirmações abaixo
-WHATSAPP = ""             # [A PREENCHER] só números, com 55 e DDD; vazio, os botões levam a uma página que aponta para o Instagram
-TEL_VER = ""               # como o número aparece escrito, ex.: "(34) 99999-9999"
+WHATSAPP = "553498075555"  # como o WhatsApp mostra a conta (+55 34 9807-5555); vazio, os botões levam a uma página que aponta para o Instagram
+TEL_VER = "(34) 99807-5555"  # número do celular com o 9 na frente, como aparece escrito
 INSTAGRAM = "https://www.instagram.com/rotoragro"
 CIDADE = ""                # opcional: cidade da oficina, ex.: "Uberlândia, MG"
 ABRANGENCIA = "todo o Brasil"   # o atendimento é nacional: o drone vem até a oficina
