@@ -85,10 +85,10 @@ Teste e conserto de bateria de drone agrícola DJI Agras e XAG para todo o Brasi
 ### Perguntas frequentes
 
 **Bateria estufada tem conserto?**
-Na maioria dos casos, não vale o risco. A bateria estufada deve sair de uso. A gente avalia e orienta o descarte correto.
+Na maioria dos casos, não vale o risco. A bateria estufada deve sair de uso. A gente avalia e orienta o descarte correto. Veja o que fazer com bateria estufada.
 
 **Quanto dura uma bateria de drone agrícola?**
-Depende do modelo e do uso. O fabricante informa o número de ciclos esperado, e o teste mostra quanto da vida útil ainda resta.
+Depende do modelo e do uso. Na DB1560 e na DB800, a DJI dá garantia de 1.500 ciclos ou 12 meses, o que vier primeiro. O teste mostra quanto da vida útil ainda resta na sua.
 
 **Vocês testam o carregador também?**
 Sim. Carregador com defeito encurta a vida da bateria, então ele entra no teste quando você manda junto.
@@ -97,7 +97,7 @@ Sim. Carregador com defeito encurta a vida da bateria, então ele entra no teste
 Depende da causa. Diferença de tensão entre as células, conector com mau contato e falha de comunicação podem ter solução. Célula danificada e bateria estufada devem sair de uso. O teste mostra qual é o caso antes de você gastar com o conserto.
 
 **Como guardar a bateria do drone na entressafra?**
-Em local seco, fresco e longe do sol, sem deixar a bateria totalmente cheia nem totalmente vazia por meses. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células.
+Em local seco, entre -20 e 40 °C, fora do drone e sem deixar a bateria totalmente vazia. A DJI recomenda uma carga e descarga completa pelo menos a cada 3 meses, e a garantia cai se a bateria ficar 5 meses ou mais parada. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células.
 
 **Vocês consertam bateria de drone agrícola?**
 Sim. Testamos a saúde da bateria, o equilíbrio entre as células e o histórico de ciclos, e dizemos se o reparo compensa ou se é hora de trocar.
@@ -134,7 +134,7 @@ Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro ate
 A DJI lista duas baterias de voo inteligente para o T100: a DB2160, com 41.000 mAh, 52 V e cerca de 14,7 kg, e a DB2212, com 41.000 mAh, 52 V e cerca de 15 kg. No carregador C12000 ou no gerador D14000iE, a DB2160 vai de 30% a 95% em 8 a 9 minutos.
 
 **O T100 está com erro de radar ou não desviou de um obstáculo. O que pode ser?**
-Sujeira ou dano no radar, no radar laser ou nas câmeras, cabo ou conector com falha, ou problema de calibração. A DJI lembra que o sistema precisa de luz adequada para enxergar, não desvia de objetos em movimento e que fio e estai de poste devem ser marcados como obstáculo no aplicativo. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar.
+Sujeira ou dano no radar, no radar laser ou nas câmeras, cabo ou conector com falha, ou problema de calibração. A DJI lembra que o sistema precisa de luz adequada para enxergar, não desvia de objetos em movimento e que fio e estai de poste devem ser marcados como obstáculo no aplicativo. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar. Veja também o guia de erro de radar.
 
 **A bateria do T100 é a mesma do T50?**
 Não. O T50 usa a DB1560, com 30.000 mAh e cerca de 12,1 kg. O T100 usa a DB2160 ou a DB2212, as duas com 41.000 mAh e perto de 15 kg. Antes de comprar bateria, confira o modelo no rótulo.
@@ -151,7 +151,7 @@ https://www.rotoragro.com.br/manutencao-dji-agras-t50
 
 Conserto, revisão e teste de bateria do DJI Agras T50 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB1560. Orçamento antes do serviço.
 
-### Ficha técnica do DJI Agras T50 (fonte: https://ag.dji.com/pt-br/t50/specs)
+### Ficha técnica do DJI Agras T50 (fonte: https://ag.dji.com/pt-br/t50/specs e https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf)
 
 - Peso: 39,9 kg sem bateria e 52 kg com bateria
 - Motores: 8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor
@@ -171,13 +171,13 @@ Conserto, revisão e teste de bateria do DJI Agras T50 para todo o Brasil: motor
 Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T50 de todo o Brasil.
 
 **Qual é a bateria do DJI Agras T50?**
-É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos.
+É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos. Pelo guia da bateria da DJI, a mesma DB1560 também é compatível com o T40, o T30, o T25 e o T20P.
 
 **O T50 está com erro de radar ou de visão. O que pode ser?**
-Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar.
+Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar. Veja também o guia de erro de radar.
 
 **Quantas cargas a bateria do T50 aguenta?**
-Depende do uso, da temperatura e de como ela é carregada e guardada. Por isso o teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra.
+A DJI dá garantia de 1.500 ciclos ou 12 meses para a DB1560, o que vier primeiro, e a garantia cai se a bateria ficar 5 meses ou mais sem carregar nem descarregar. Quanto ela dura de verdade depende do uso, da temperatura e de como é carregada e guardada. O teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra.
 
 **O orçamento sai antes do conserto?**
 Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
@@ -191,7 +191,7 @@ https://www.rotoragro.com.br/manutencao-dji-agras-t40
 
 Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motores, radares, bombas, aspersores e bateria do T40. Orçamento antes do serviço.
 
-### Ficha técnica do DJI Agras T40 (fonte: https://www.dji.com/br/t40/specs)
+### Ficha técnica do DJI Agras T40 (fonte: https://www.dji.com/br/t40/specs e https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf)
 
 - Peso: 38 kg sem bateria e 50 kg com bateria
 - Motores: 8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor
@@ -202,6 +202,7 @@ Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motor
 - Gota: De 50 a 300 μm
 - Radar e visão: Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular de 0,4 a 25 m
 - Bateria: Bateria de voo inteligente do T40 (BAX601), com 30.000 mAh, 52,22 V e cerca de 12 kg
+- Também aceita: A DB1560, bateria do T50, segundo o guia da bateria da DJI
 - Carga da bateria: De 9 a 12 minutos no gerador D12000iE
 - Voo pairado: 18 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar
 - Controle: Controle inteligente com tela de 7,02 polegadas, o mesmo do T20P
@@ -212,7 +213,7 @@ Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motor
 Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T40 de todo o Brasil.
 
 **Qual é a bateria do DJI Agras T40?**
-É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos.
+É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos. O guia da bateria da DJI também lista o T40 entre os drones compatíveis com a DB1560, a bateria do T50.
 
 **O T40 aceita o kit de quatro aspersores do T50?**
 Não. A DJI informa que o T40 não suporta o kit opcional de bico centrífugo e não é compatível com o sistema de pulverização do T50. Peça de pulverização precisa ser a do modelo certo.
@@ -232,7 +233,7 @@ https://www.rotoragro.com.br/manutencao-dji-agras-t30
 
 Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motores, radar, bomba, bicos e bateria BAX501. Orçamento antes do serviço.
 
-### Ficha técnica do DJI Agras T30 (fonte: https://ag.dji.com/pt-br/t30/specs)
+### Ficha técnica do DJI Agras T30 (fonte: https://ag.dji.com/pt-br/t30/specs e https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf)
 
 - Peso: 26,4 kg sem bateria e até 73 kg na decolagem, perto do nível do mar
 - Motores: Estator de 100 × 18 mm, 77 rpm/V e 3.600 W por rotor
@@ -243,6 +244,7 @@ Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motor
 - Gota: De 130 a 250 μm com o bico padrão
 - Radar: Radar omnidirecional esférico RD2424R, de 1,5 a 30 m, e radar superior RD2414U
 - Bateria: BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg
+- Também aceita: A DB1560, bateria do T50, segundo o guia da bateria da DJI
 - Carga da bateria: De 9 a 12 minutos na estação D9000i ou no carregador inteligente do T30
 - Voo pairado: 20,5 minutos com 36,5 kg e 7,8 minutos com 66,5 kg de peso de decolagem
 - Proteção: IP67 no drone e IP54 na bateria
@@ -254,10 +256,10 @@ Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motor
 Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T30 de todo o Brasil.
 
 **Qual é a bateria do DJI Agras T30?**
-É a bateria de voo inteligente BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg. Segundo a DJI, a estação D9000i e o carregador inteligente do T30 carregam uma bateria por completo em 9 a 12 minutos.
+É a bateria de voo inteligente BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg. Segundo a DJI, a estação D9000i e o carregador inteligente do T30 carregam uma bateria por completo em 9 a 12 minutos. O guia da bateria da DJI também lista o T30 entre os drones compatíveis com a DB1560, a bateria do T50.
 
 **O T30 está pulverizando menos que antes. O que pode ser?**
-Bico entupido ou gasto, filtro sujo, desgaste na bomba de êmbolo ou fluxômetro descalibrado. Com os 16 bicos padrão, a DJI informa vazão máxima de 7,2 L/min. Se o seu fica bem abaixo disso, o diagnóstico mede a bomba, o fluxômetro e cada bico.
+Bico entupido ou gasto, filtro sujo, desgaste na bomba de êmbolo ou fluxômetro descalibrado. Com os 16 bicos padrão, a DJI informa vazão máxima de 7,2 L/min. Se o seu fica bem abaixo disso, o diagnóstico mede a bomba, o fluxômetro e cada bico. Veja também o guia de drone pulverizando pouco.
 
 **Quanto tempo o T30 voa com uma bateria?**
 Nos testes da DJI, com a bateria de 29.000 mAh, o T30 paira 20,5 minutos com 36,5 kg de peso de decolagem e 7,8 minutos com 66,5 kg. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra.
@@ -274,7 +276,7 @@ https://www.rotoragro.com.br/manutencao-dji-agras-t25
 
 Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB800. Orçamento antes do serviço.
 
-### Ficha técnica do DJI Agras T25 (fonte: https://ag.dji.com/pt-br/t25/specs)
+### Ficha técnica do DJI Agras T25 (fonte: https://ag.dji.com/pt-br/t25/specs e https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf)
 
 - Peso: 25,4 kg sem bateria e 32 kg com bateria
 - Motores: 4, com estator de 100 × 28 mm, 59 rpm/V e 4.600 W por rotor
@@ -284,7 +286,8 @@ Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motor
 - Aspersores: 2 LX8060SZ
 - Gota: De 50 a 500 μm
 - Radar e visão: Radar de matriz de fase dianteiro e traseiro e visão binocular de 0,5 a 29 m
-- Bateria: DB800, com 15.000 mAh, 52,22 V e cerca de 6,6 kg
+- Bateria: DB800, com 15.500 mAh, 52,22 V e cerca de 6,6 kg
+- Também aceita: A DB1560, bateria do T50, segundo o guia da bateria da DJI
 - Carregador: C8000, que carrega uma DB800 em 9 a 12 minutos
 - Controle: RM700B, com tela de 7,02 polegadas
 
@@ -294,13 +297,13 @@ Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motor
 Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T25 de todo o Brasil.
 
 **Qual é a bateria do DJI Agras T25?**
-É a bateria de voo inteligente DB800, com 15.000 mAh, 52,22 V e cerca de 6,6 kg. Segundo a DJI, o carregador C8000 carrega uma DB800 em 9 a 12 minutos.
+É a bateria de voo inteligente DB800, com 15.500 mAh, 52,22 V e cerca de 6,6 kg. Segundo a DJI, o carregador C8000 carrega uma DB800 em 9 a 12 minutos. O guia da bateria da DJI também lista o T25 como compatível com a DB1560, a bateria de 30.000 mAh do T50.
 
-**A bateria do T25 é a mesma do T20P?**
-Não. O T25 usa a DB800, com 15.000 mAh e cerca de 6,6 kg. O T20P usa a BAX601 de 13.000 mAh, com cerca de 6 kg. Antes de comprar bateria, confira o modelo no rótulo.
+**A bateria do T25 serve no T20P?**
+Serve. Segundo o guia da bateria da DJI, a DB800 é compatível com o T25, o T25P e o T20P. A bateria que vem com o T20P é outra, a BAX601 de 13.000 mAh. A DJI avisa que alguns carregadores precisam de atualização de firmware para carregar a DB800.
 
 **O T25 está com vazão baixa. O que pode ser?**
-Aspersor ou filtro sujo, bomba gasta, mangueira com vazamento ou calibração errada. Segundo a DJI, as 2 bombas do T25 chegam a 16 L/min com 2 aspersores. Se o seu fica bem abaixo disso, o diagnóstico mede a vazão real e encontra a causa antes de trocar qualquer peça.
+Aspersor ou filtro sujo, bomba gasta, mangueira com vazamento ou calibração errada. Segundo a DJI, as 2 bombas do T25 chegam a 16 L/min com 2 aspersores. Se o seu fica bem abaixo disso, o diagnóstico mede a vazão real e encontra a causa antes de trocar qualquer peça. Veja também o guia de drone pulverizando pouco.
 
 **O orçamento sai antes do conserto?**
 Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
@@ -314,7 +317,7 @@ https://www.rotoragro.com.br/manutencao-dji-agras-t20p
 
 Conserto, revisão e teste de bateria do DJI Agras T20P em todo o Brasil: motores, radares, bombas, aspersores e bateria BAX601. Orçamento antes do serviço.
 
-### Ficha técnica do DJI Agras T20P (fonte: https://ag.dji.com/pt-br/t20p/specs)
+### Ficha técnica do DJI Agras T20P (fonte: https://ag.dji.com/pt-br/t20p/specs e https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf)
 
 - Peso: 26 kg sem bateria e 32 kg com bateria
 - Motores: 4, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor
@@ -325,6 +328,7 @@ Conserto, revisão e teste de bateria do DJI Agras T20P em todo o Brasil: motore
 - Gota: De 50 a 300 μm
 - Radar e visão: Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular
 - Bateria: Bateria de voo inteligente do T20P (BAX601), com 13.000 mAh, 52,22 V e cerca de 6 kg
+- Também aceita: A DB800, de 15.500 mAh, e a DB1560, de 30.000 mAh, segundo o guia da bateria da DJI
 - Carga da bateria: De 9 a 12 minutos no gerador D6000i ou no carregador CSX602-4500
 - Voo pairado: 14,5 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar
 - Controle: RM700, com tela de 7,02 polegadas, o mesmo do T40
@@ -337,8 +341,8 @@ Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro ate
 **Qual é a bateria do DJI Agras T20P?**
 É a bateria de voo inteligente do T20P, modelo BAX601, com 13.000 mAh, 52,22 V e cerca de 6 kg. Segundo a DJI, no gerador D6000i ou no carregador CSX602-4500 ela carrega por completo em 9 a 12 minutos.
 
-**A bateria do T20P é a mesma do T25 ou do T40?**
-Não. O T20P usa a BAX601 de 13.000 mAh, com cerca de 6 kg. O T25 usa a DB800, de 15.000 mAh, e o T40 usa uma BAX601 de 30.000 mAh, com cerca de 12 kg. Antes de comprar bateria, confira o modelo no rótulo.
+**Quais baterias servem no T20P?**
+A que vem com ele é a BAX601 de 13.000 mAh, com cerca de 6 kg. Segundo o guia da bateria da DJI, o T20P também é compatível com a DB800, de 15.500 mAh, a bateria do T25, e com a DB1560, de 30.000 mAh, a bateria do T50. A DJI avisa que alguns carregadores precisam de atualização de firmware para carregar essas duas.
 
 **Quanto tempo o T20P voa com uma bateria?**
 Nos testes da DJI, ao nível do mar, com vento fraco e 25 °C, o T20P paira 14,5 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra.
@@ -348,6 +352,250 @@ Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa co
 
 **Quanto tempo demora?**
 Depende do defeito e da peça. O prazo é informado junto com o orçamento, antes de você aprovar o serviço.
+
+## Guias de problemas em drones agrícolas
+
+https://www.rotoragro.com.br/guias
+
+Guias para problemas comuns em drones agrícolas: bateria estufada, erro de radar, vazão baixa, queda e motor com barulho, com o que a DJI orienta.
+
+## Bateria de drone estufada: o que fazer
+
+https://www.rotoragro.com.br/bateria-de-drone-estufada
+
+Bateria de drone agrícola estufada sai de uso na hora. Veja o que fazer agora, o que a DJI orienta e como guardar as outras baterias com segurança.
+
+### O que fazer agora
+
+1. Pare de usar e não carregue: Bateria inchada, vazando ou danificada não volta para o drone nem para o carregador, nem para terminar a aplicação do dia.
+2. Desligue e desconecte: Tire a bateria do drone, do carregador e do gerador. Sempre levante pela alça, sem apertar a carcaça.
+3. Deixe numa área aberta: Longe de pessoas, do galpão e de material que pega fogo, como palha, madeira, combustível e defensivo.
+4. Não fure nem desmonte: Furar ou abrir a bateria pode causar vazamento, fogo ou explosão. O líquido de dentro é corrosivo.
+5. Teste as outras do lote: Se uma estufou, vale conferir as que foram carregadas e guardadas do mesmo jeito antes da próxima aplicação.
+
+### Por que a bateria estufa
+
+- Calor: Bateria no sol, dentro do carro ou carregada ainda quente, logo depois do voo.
+- Descarga profunda: Voar até a bateria acabar ou guardar a bateria vazia por meses danifica as células.
+- Queda ou pancada: Uma batida pode danificar as células por dentro, mesmo sem marca na carcaça.
+- Água e calda: Líquido e umidade corroem as células e os conectores.
+- Carregador errado: Carregador com defeito ou que não é o indicado para aquela bateria.
+- Fim da vida útil: Com os ciclos, as células se desgastam e a bateria fica mais sensível a calor e carga.
+
+### O que a DJI orienta (fontes: https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf, https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf)
+
+- Bateria inchada: Não use bateria inchada, vazando ou danificada.
+- Bateria que caiu: Não use bateria que caiu. Depois de um acidente, a bateria deve ser trocada.
+- Calor: Não use nem carregue perto de fonte de calor e não deixe a bateria dentro do carro em dia quente.
+- Depois do voo: A bateria sai quente do voo. Carregue no dissipador de calor refrigerado a ar, senão o carregamento pode ser bloqueado.
+- Carga mínima: Não voe com a bateria abaixo de 15%.
+- Fogo: Incêndio de bateria se apaga com água, areia ou extintor de pó seco.
+- Descarte: Bateria que não pode ser descarregada por completo não vai para caixa de reciclagem comum: procure uma empresa de reciclagem de baterias.
+- Garantia: A DB1560 e a DB800 têm garantia de 1.500 ciclos ou 12 meses, o que vier primeiro. Se a bateria ficar 5 meses ou mais sem carregar nem descarregar, perde a garantia.
+
+### Perguntas frequentes
+
+**Bateria estufada tem conserto?**
+Não vale o risco. A DJI orienta não usar bateria inchada, vazando ou danificada. Ela sai de uso e vai para o descarte correto. O que vale fazer é testar as outras baterias, para saber se o problema ficou só nessa.
+
+**Dá para usar a bateria estufada até o fim da safra?**
+Não. Bateria estufada pode pegar fogo carregando ou em voo, e um incêndio no galpão ou na lavoura custa muito mais que uma bateria nova.
+
+**Como evitar que a bateria do drone estufe?**
+Deixe a bateria esfriar antes de carregar, ou use o dissipador de calor refrigerado a ar. Não voe abaixo de 15% de carga, não deixe a bateria no sol nem dentro do carro e, na entressafra, não guarde a bateria vazia.
+
+**Como guardar a bateria do drone na entressafra?**
+Em lugar seco, entre -20 e 40 °C, fora do drone e sem deixar a bateria totalmente vazia. Para mais de 3 meses parada, a DJI recomenda um saco de segurança para bateria e uma carga e descarga completa pelo menos a cada 3 meses.
+
+**Onde descartar bateria de drone estufada?**
+Em empresa de reciclagem de baterias ou ponto de coleta que aceite bateria de lítio, nunca no lixo comum. Se tiver dúvida, chame a gente no WhatsApp que a gente orienta o caminho.
+
+## Drone agrícola com erro de radar: causas e o que fazer
+
+https://www.rotoragro.com.br/drone-agricola-com-erro-de-radar
+
+Drone agrícola com erro de radar ou de visão: o que conferir no campo, o que a DJI orienta para limpar o radar e quando o problema é caso de oficina.
+
+### O que conferir no campo
+
+1. Fotografe o erro: Tire foto da mensagem no aplicativo antes de reiniciar. Ela economiza tempo no diagnóstico.
+2. Desligue e limpe: Com o drone desligado, limpe a tampa do radar com pano úmido e macio e deixe secar ao ar. Nas câmeras de visão, tire primeiro a areia maior e depois passe pano limpo e macio.
+3. Confira a tampa: Trinca, lasca, amassado ou deformação na tampa do radar já é motivo para não voar no automático.
+4. Olhe o lugar do voo: Luz fraca, terreno sem textura, vários drones perto um do outro e área com fio de energia atrapalham o radar e as câmeras.
+5. Voltou o erro? Não insista: Com tudo limpo e inteiro, o erro que continua pede diagnóstico. Voar sem radar no automático é arriscar o drone.
+
+### O que causa erro de radar
+
+- Sujeira e calda: Poeira, barro e resto de calda na tampa do radar ou nas lentes das câmeras.
+- Pancada ou queda: Tampa trincada, módulo desalinhado ou suporte do radar torto depois de uma batida.
+- Cabo e conector: Mau contato no cabo ou no conector do radar, que aparece depois de chuva, lavagem ou muita vibração.
+- Condição do voo: Luz fraca, terreno liso, outros drones perto e fio de energia na área.
+- Firmware: Drone ou controle com versão desatualizada, que vale conferir antes de trocar peça.
+- Módulo com defeito: Quando nada disso resolve, o próprio módulo do radar pode ter falhado.
+
+### O que a DJI orienta (fontes: https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf, https://ag.dji.com/pt-br/t50/faq, https://ag.dji.com/pt-br/t100/specs)
+
+- Cuidado: O radar é um instrumento de precisão. Não aperte, não toque e não bata no módulo.
+- Antes de voar: Confira se o radar está limpo e se a tampa não está rachada, lascada, afundada ou deformada.
+- Limpeza do radar: Limpe a tampa com pano úmido e macio e deixe secar ao ar antes de voar de novo.
+- Câmeras: Com o drone desligado, tire primeiro cascalho e areia maiores e depois limpe a lente com pano limpo e macio.
+- Quando funciona: O desvio de obstáculo e o acompanhamento de terreno funcionam em rota AB e em operação automática, não em rota manual, e pedem luz moderada, terreno com textura e câmeras sem mancha.
+- Vários drones: A sensibilidade do radar pode cair quando vários drones voam perto um do outro.
+- Fios: O desvio de obstáculo não é recomendado perto de fio de energia ou cabo de sustentação. No T100, fios e estais devem ser marcados como obstáculo no aplicativo.
+
+### Perguntas frequentes
+
+**Dá para voar com o radar dando erro?**
+Não é recomendado. Sem radar, o drone perde o acompanhamento de terreno e o desvio de obstáculo, e a DJI pede que o radar esteja limpo e inteiro antes de cada voo.
+
+**O drone desviou de tudo, mas bateu num fio. É defeito do radar?**
+Nem sempre. A DJI informa que o desvio de obstáculo não é recomendado perto de fio de energia e cabo de sustentação, e na ficha do T100 pede que fios e estais sejam marcados como obstáculo no aplicativo. Depois da batida, vale revisar o drone inteiro.
+
+**Quanto custa consertar o radar do drone?**
+Depende da causa. Limpeza, conector, cabo, tampa e módulo inteiro têm custos bem diferentes. Por isso o diagnóstico vem primeiro, com o orçamento antes de qualquer serviço.
+
+**Quanto tempo demora?**
+Depende do defeito e da peça. O prazo é informado junto com o orçamento, antes de você aprovar o serviço.
+
+## Drone agrícola pulverizando pouco: vazão baixa e bico entupido
+
+https://www.rotoragro.com.br/drone-agricola-pulverizando-pouco
+
+Drone agrícola com vazão baixa, bico entupido ou faixa falhando: o que conferir no campo, como recalibrar a vazão e quando a bomba precisa de oficina.
+
+### O que conferir no campo
+
+1. Passe água limpa: Encha o tanque com água limpa e pulverize até esvaziar. No fim do dia de aplicação, a DJI manda repetir mais duas vezes.
+2. Limpe filtro e aspersores: Tire o filtro e os aspersores, limpe as obstruções e deixe de molho em água limpa.
+3. Confira mangueiras e conexões: Vazamento, dobra ou conector frouxo deixam entrar ar e derrubam a vazão.
+4. Recalibre o medidor de vazão: Pelo aplicativo, com cerca de 2 litros de água no tanque. Recalibre sempre que trocar para uma calda mais grossa ou mais fina.
+5. Continua baixa? Diagnóstico: Bomba, disco do aspersor e medidor de vazão se gastam com as horas de uso e precisam de teste na bancada.
+
+### O que derruba a vazão
+
+- Filtro e aspersor entupidos: Resto de calda seca, pó molhável e sujeira da água fecham o filtro e o aspersor.
+- Medidor de vazão descalibrado: O aplicativo calcula a dose errada e a área não fecha com o volume de calda.
+- Bomba gasta: Com as horas de uso, a bomba perde força e não entrega a vazão de antes.
+- Mangueira e conexão: Vazamento, dobra ou conector frouxo no caminho da calda.
+- Disco do aspersor gasto: Com o disco centrífugo gasto, a gota sai irregular e a faixa falha.
+- Calda diferente: Produto mais grosso ou mistura nova muda a vazão real até o medidor ser recalibrado.
+
+### O que a DJI orienta (fontes: https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf)
+
+- Fim do dia: Encha o tanque com água limpa ou com água e sabão e pulverize até esvaziar. Repita mais duas vezes.
+- Aspersores: Tire o protetor e os aspersores do tanque, limpe as obstruções e deixe de molho em água limpa por 12 horas.
+- Quando limpar: Só depois que o drone voltar à temperatura normal, nunca logo depois da aplicação.
+- A cada 100 voos ou 20 horas: Confira a atomização dos aspersores, limpe bem os discos centrífugos e troque o filtro do tanque. Com pulverização muito fraca, troque os discos.
+- Todo dia: Mangueiras e conectores das mangueiras são conferidos antes de começar a operação.
+- Recalibrar a vazão: Ao trocar para um líquido de viscosidade diferente ou quando o erro entre a área real e a teórica passar de 15%.
+- Vida útil: Troca recomendada do aspersor e da mangueira depois de 1.000 horas de uso.
+
+### Perguntas frequentes
+
+**Como calibrar a vazão do drone DJI?**
+No T50 e no T25, a DJI orienta colocar cerca de 2 litros de água no tanque, abrir a calibração do sistema de pulverização no aplicativo e calibrar o medidor de vazão. O resultado aparece no aplicativo. Se a calibração falhar, a notificação mostra o motivo.
+
+**Por que a área aplicada não bate com o volume de calda?**
+Uma das causas é o medidor de vazão fora de calibração, principalmente depois de trocar de produto. A DJI manda recalibrar quando o erro entre a área real e a teórica passa de 15%. Se continuar depois da calibração, vale testar a bomba e os aspersores.
+
+**Precisa trocar a bomba?**
+Só depois do teste. Filtro sujo, aspersor entupido e mangueira com vazamento derrubam a vazão do mesmo jeito que uma bomba gasta, e custam bem menos para resolver.
+
+**Vocês calibram a pulverização?**
+Sim. Bicos, bomba, mangueiras e medidor de vazão são conferidos e calibrados para a calda cair na dose certa.
+
+## Drone agrícola caiu: o que fazer depois da queda
+
+https://www.rotoragro.com.br/drone-agricola-caiu
+
+Drone agrícola caiu? Veja o que fazer nos primeiros minutos, o que a DJI orienta sobre a bateria e o aviso da queda e o que a oficina confere antes de voar.
+
+### O que fazer depois da queda
+
+1. Segurança primeiro: Espere as hélices pararem antes de chegar perto. Desligue o drone e tire a bateria.
+2. Separe a bateria: A DJI orienta não usar bateria que caiu. Deixe em área aberta, longe de pessoas e de material que pega fogo, e observe se esquenta, solta fumaça ou estufa.
+3. Não religue para testar: Ligar e decolar para ver se está tudo bem pode transformar um braço trincado em perda total.
+4. Fotografe e guarde as peças: Fotos do drone, do local e das peças soltas. Guarde tudo que quebrou.
+5. Salve o registro do voo: Não apague nada do aplicativo. A DJI pede que a queda descontrolada seja informada em até 2 dias úteis, com os dados do voo.
+6. Revisão completa antes de voar: Todas as partes do drone precisam ser inspecionadas e reparadas antes do próximo voo.
+
+### O que a oficina confere
+
+- Hélices e braços: Hélice trincada, braço torto e conector do braço com folga.
+- Motores e bases: Eixo empenado, rolamento batido e base do motor danificada.
+- Radar e câmeras: Tampa e suporte do radar e lentes das câmeras de visão.
+- Placas e conectores: Controladores, cabos e conectores que soltaram ou trincaram no impacto.
+- Tanque e pulverização: Tanque, mangueiras, bomba e aspersores, principalmente se o drone caiu carregado.
+- Bateria: A bateria que estava no drone na queda sai de uso, como orienta a DJI.
+
+### O que a DJI orienta (fontes: https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf, https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf, https://ag.dji.com/pt-br/t100/specs)
+
+- Depois de acidente: Inspecione todas as partes do drone e faça os reparos e trocas necessários antes do próximo voo.
+- Bateria: Depois de um acidente, a bateria não deve ser usada de novo. Não use bateria que caiu.
+- Bateria na água: Se a bateria cair na água com o drone em voo, tire na hora, deixe em área aberta e segura e não use de novo.
+- Aviso da queda: Queda descontrolada ou drone que voou para longe deve ser informado à DJI em até 2 dias úteis, com o envio dos dados do voo.
+- Motor: O motor e a base do motor devem ser inspecionados sempre que sofrerem pancada.
+- Registro do voo: No T100, a DJI informa que a responsabilidade por uma colisão pode ser definida pela análise dos registros do voo.
+
+### Perguntas frequentes
+
+**Drone agrícola que caiu tem conserto?**
+Muitas vezes, sim. Depende do que quebrou: hélice e braço são trocas simples, placa e motor pesam mais no orçamento. O diagnóstico mostra o que foi atingido e quanto custa antes de você decidir.
+
+**A bateria que estava no drone pode ser usada de novo?**
+Não. A DJI orienta não usar bateria que caiu e trocar a bateria depois de um acidente. Mesmo sem marca por fora, as células podem ter sido danificadas.
+
+**Preciso avisar a DJI sobre a queda?**
+Segundo o manual do T50 e do T25, sim: queda descontrolada deve ser informada à DJI em até 2 dias úteis, com o envio dos dados do voo. Por isso o registro do voo não pode ser apagado.
+
+**O orçamento sai antes do conserto?**
+Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
+
+## Motor de drone agrícola com barulho ou vibração
+
+https://www.rotoragro.com.br/motor-de-drone-agricola-com-barulho
+
+Motor de drone agrícola com barulho, vibração ou esquentando: o que conferir nas hélices e nos motores e de quanto em quanto tempo a DJI manda trocar.
+
+### O que conferir antes de voar
+
+1. Pouse e tire a bateria: Não continue a aplicação com vibração. Sem a bateria, o drone fica seguro para inspecionar.
+2. Confira as hélices: Trinca, lasca, ponta gasta, hélice solta ou resto de calda seca.
+3. Gire os motores com a mão: Motor bom gira liso. Áspero, com estalo ou com folga no eixo indica rolamento ou eixo com problema.
+4. Limpe motor e hélice: Poeira e calda nos motores, hélices e dissipadores saem com pano úmido e depois pano seco.
+5. Guarde o vídeo do barulho: Se tiver um vídeo do voo com o som, mande junto. Ele ajuda muito no diagnóstico.
+
+### O que causa barulho e vibração
+
+- Hélice danificada: Trinca, lasca, ponta gasta ou calda seca tiram a hélice de balanço.
+- Rolamento gasto: O motor fica áspero, faz ruído metálico e esquenta mais que os outros.
+- Eixo empenado: Depois de uma batida, o eixo pode entortar e o rotor gira torto.
+- Folga na fixação: Adaptador da hélice, parafusos do braço ou base do motor com folga.
+- Controlador do motor: Controlador travando ou esquentando demais causa falha e corte no motor.
+- Horas de uso: Motor, hélice e base do motor têm vida útil em horas e passam do ponto sem avisar.
+
+### O que a DJI orienta (fontes: https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf)
+
+- Hélices: Troque hélice gasta e confira se há hélice solta a cada 100 voos ou 20 horas de voo.
+- Inspeção do motor: Primeira inspeção depois de 100 voos e, depois, a cada 100 horas. Também quando o controlador travar, a temperatura do motor ou do controlador ficar anormal ou o motor sofrer pancada.
+- Vida útil: Troca recomendada do motor depois de 1.000 horas de uso, da hélice depois de 700 e da base do motor depois de 500.
+- Controlador do motor: Inspeção a cada 6 meses e troca recomendada depois de 36 meses de uso.
+- Fixação: Adaptador da hélice conferido antes de cada dia de operação e parafusos dos braços todo mês.
+- Limpeza: Poeira e calda nos motores, hélices e dissipadores saem com pano úmido e, depois, pano seco.
+
+### Perguntas frequentes
+
+**Dá para continuar voando com o motor fazendo barulho?**
+Não é uma boa ideia. Vibração acelera o desgaste do motor, do controlador e dos braços, e um motor que para em voo derruba o drone carregado de calda.
+
+**De quanto em quanto tempo trocar a hélice do drone agrícola?**
+No T50 e no T25, a DJI recomenda trocar a hélice depois de 700 horas de uso e conferir desgaste e folga a cada 100 voos ou 20 horas. Hélice trincada ou lascada sai na hora, seja qual for o tempo de uso.
+
+**Quando trocar o motor do drone agrícola?**
+No T50 e no T25, a DJI recomenda trocar o motor depois de 1.000 horas de uso e inspecionar a cada 100 horas. Motor com rolamento gasto ou eixo empenado pode precisar de troca antes disso.
+
+**Quanto custa o conserto de um drone agrícola?**
+Depende do defeito e das peças. Por isso o primeiro passo é o diagnóstico: você recebe o que foi encontrado e o orçamento, e decide se o conserto vale a pena antes de qualquer serviço.
 
 ## Contato
 

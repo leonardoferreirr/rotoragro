@@ -157,7 +157,7 @@ def gtm_head():
 
 
 # ------------------------------------------------------------------ casca
-NAV = [("Serviços", "/#servicos"), ("Drones", "/manutencao-de-drones-agricolas"), ("Baterias", "/conserto-de-bateria-de-drone"), ("Perguntas", "/#perguntas")]
+NAV = [("Serviços", "/#servicos"), ("Drones", "/manutencao-de-drones-agricolas"), ("Baterias", "/conserto-de-bateria-de-drone"), ("Guias", "/guias"), ("Perguntas", "/#perguntas")]
 
 
 def topo(rota):
@@ -185,6 +185,7 @@ def rodape():
 <div class="rodape__grade">
 <div><img class="rodape__logo" src="/assets/img/logo-horizontal-sobre-escuro.svg" width="240" height="25" alt="Rotor Agro" loading="lazy"><p>A Rotor Agro é uma oficina de assistência técnica para drones agrícolas e baterias. {regiao}</p></div>
 <div><p class="rodape__tit">Serviços</p><ul><li><a href="/manutencao-de-drones-agricolas">Manutenção de drones agrícolas</a></li><li><a href="/conserto-de-bateria-de-drone">Teste e conserto de bateria</a></li><li><a href="/#revisao">Revisão antes da safra</a></li>{"".join(f'<li><a href="{m["rota"]}">Manutenção do {m["nome"]}</a></li>' for m in MODPAG)}<li><a href="/#perguntas">Perguntas frequentes</a></li></ul></div>
+<div><p class="rodape__tit">Guias</p><ul><li><a href="/guias">Todos os guias</a></li>{"".join(f'<li><a href="{g["rota"]}">{g["curto"]}</a></li>' for g in GUIAS)}</ul></div>
 <div><p class="rodape__tit">Contato</p><ul><li><a href="{zap_link("rodape")}">WhatsApp{" " + TEL_VER if TEL_VER else ""}</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @rotoragro</a></li></ul></div>
 </div>
 <div class="rodape__base"><span>© {date.today().year} Rotor Agro</span>{sequencia(8, "seq seq--rodape", False)}</div>
@@ -254,7 +255,7 @@ def obrigado():
 <script>
 (function(){{
   var W='{WHATSAPP}', q=new URLSearchParams(location.search), c=q.get('c')||'site';
-  var msgs={{baterias:'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria-sinais':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria-final':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.',revisao:'Olá, Rotor Agro! Vim pelo site e quero agendar a revisão do meu drone antes da safra.'{"".join(f",'modelo-{m['id']}':'Olá, Rotor Agro! Vim pelo site e preciso de manutenção no meu {m['nome']}.','modelo-{m['id']}-final':'Olá, Rotor Agro! Vim pelo site e preciso de manutenção no meu {m['nome']}.'" for m in MODPAG)}}};
+  var msgs={{baterias:'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria-sinais':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.','pagina-bateria-final':'Olá, Rotor Agro! Vim pelo site e quero testar as baterias do meu drone.',revisao:'Olá, Rotor Agro! Vim pelo site e quero agendar a revisão do meu drone antes da safra.'{"".join(f",'modelo-{m['id']}':'Olá, Rotor Agro! Vim pelo site e preciso de manutenção no meu {m['nome']}.','modelo-{m['id']}-final':'Olá, Rotor Agro! Vim pelo site e preciso de manutenção no meu {m['nome']}.'" for m in MODPAG)}{"".join(f",'guia-{g['id']}':'Olá, Rotor Agro! Vim pelo site e {g['zap']}','guia-{g['id']}-final':'Olá, Rotor Agro! Vim pelo site e {g['zap']}'" for g in GUIAS)}}};
   var msg=msgs[c]||'Olá, Rotor Agro! Vim pelo site e preciso de manutenção no meu drone.';
   var dest='https://wa.me/'+W+'?text='+encodeURIComponent(msg); document.getElementById('vai').href=dest;
   var t0=Date.now(), pronto=false, partiu=false;
@@ -304,6 +305,11 @@ def guia_ia(paginas, rotas):
         if r in FICHAS:
             nome, fonte, ficha = FICHAS[r]
             completo.append(f"\n### Ficha técnica do {nome} (fonte: {fonte})\n\n" + "\n".join(f"- {k}: {v}" for k, v in ficha))
+        g = next((g for g in GUIAS if g["rota"] == r), None)
+        if g:
+            completo.append(f"\n### {g['tit_passos'][0]} {g['tit_passos'][1]}\n\n" + "\n".join(f"{i + 1}. {t}: {d}" for i, (t, d) in enumerate(g["passos"])))
+            completo.append(f"\n### {g['tit_causas'][0]} {g['tit_causas'][1]}\n\n" + "\n".join(f"- {t}: {d}" for _, t, d in g["causas"]))
+            completo.append("\n### O que a DJI orienta (fontes: " + ", ".join(u for _, u in g["fontes"]) + ")\n\n" + "\n".join(f"- {k}: {v}" for k, v in g["dji"]))
         if faq:
             completo.append("\n### Perguntas frequentes\n\n" + "\n\n".join(f"**{q}**\n{a}" for q, a in faq))
     completo.append(contato)
@@ -317,10 +323,11 @@ def main():
         subprocess.run([str(ESBUILD), str(RAIZ / "tools/3d/bateria3d.js"), "--bundle", "--format=esm", "--minify", "--target=es2019", "--legal-comments=none", f"--outfile={JS3D}"], check=True, capture_output=True)
     paginas = {"index.html": home(), "manutencao-de-drones-agricolas.html": pag_drone(), "conserto-de-bateria-de-drone.html": pag_bateria(),
                **{m["rota"][1:] + ".html": pag_modelo(m) for m in MODPAG},
+               "guias.html": pag_guias(), **{g["rota"][1:] + ".html": pag_guia(g) for g in GUIAS},
                "obrigado.html": obrigado(), "404.html": nao_achou()}
     for nome, html in paginas.items():
         (RAIZ / nome).write_text(html)
-    rotas = ["/", "/manutencao-de-drones-agricolas", "/conserto-de-bateria-de-drone", *(m["rota"] for m in MODPAG)]
+    rotas = ["/", "/manutencao-de-drones-agricolas", "/conserto-de-bateria-de-drone", *(m["rota"] for m in MODPAG), "/guias", *(g["rota"] for g in GUIAS)]
     hoje = date.today().isoformat()
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{DOMINIO}{r}</loc><lastmod>{hoje}</lastmod></url>" for r in rotas) + "</urlset>\n")

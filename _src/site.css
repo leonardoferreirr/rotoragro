@@ -228,6 +228,19 @@ html:not(.js) .b3d__tela,.sem3d .b3d__tela{display:none}
 .ficha dd{margin:0;font-size:16px}
 .ficha__fonte{font-size:14px;opacity:.7;margin-top:18px;text-align:left}
 
+/* guias por problema */
+.etapas{list-style:none;margin:44px 0 0;padding:0;counter-reset:e;text-align:left;border-top:1px solid rgba(15,50,38,.16)}
+.etapas li{counter-increment:e;display:grid;grid-template-columns:64px 1fr;column-gap:8px;padding:24px 0;border-bottom:1px solid rgba(15,50,38,.16)}
+.etapas li::before{content:counter(e,decimal-leading-zero);grid-row:1/3;font-family:var(--tit);font-size:18px;color:var(--vm);padding-top:3px}
+.etapas b{grid-column:2;display:block;font-family:var(--tit);font-weight:300;font-size:22px;line-height:1.25;color:var(--ve)}
+.etapas p{grid-column:2;margin:8px 0 0;font-size:16px;opacity:.85}
+a.bloco{display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .2s}
+a.bloco:hover{transform:translateY(-3px)}
+.bloco__mais{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:20px;font-family:var(--tit);font-size:16px;color:var(--vm)}
+.bloco__mais svg{width:16px;height:16px;transition:transform .2s}
+a.bloco:hover .bloco__mais svg{transform:translateX(3px)}
+.guias-sub{margin-top:56px}
+
 /* ponte do WhatsApp e 404 */
 body.escura{background:var(--ve);color:var(--be)}
 .ponte{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px var(--gut)}
@@ -242,7 +255,7 @@ body.escura{background:var(--ve);color:var(--be)}
 
 /* rodapé */
 .rodape{background:var(--ve2);color:var(--be);padding:80px 0 34px}
-.rodape__grade{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+.rodape__grade{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px}
 .rodape__logo{width:240px;height:auto}
 .rodape p{font-size:15px;opacity:.75;margin-top:22px;max-width:380px}
 .rodape__tit{font-family:var(--tit);font-size:15px;color:var(--li);opacity:1!important;margin:0!important}
@@ -268,6 +281,7 @@ body.escura{background:var(--ve);color:var(--be)}
   .nav{display:none}
   .topo__zap{margin-left:auto}
   .blocos--4{grid-template-columns:repeat(2,1fr)}
+  .rodape__grade{grid-template-columns:1fr 1fr;gap:40px 48px}
 }
 @media (max-width:900px){
   :root{--topo:62px}
@@ -313,6 +327,12 @@ body.escura{background:var(--ve);color:var(--be)}
   .ficha{grid-template-columns:1fr;gap:28px}
   .ficha__foto{position:static}
   .ficha dl>div{grid-template-columns:1fr;gap:4px}
+  .etapas{margin-top:32px}
+  .etapas li{grid-template-columns:44px 1fr;padding:20px 0}
+  .etapas li::before{font-size:16px}
+  .etapas b{font-size:19px}
+  a.bloco{align-items:center}
+  .bloco__mais{padding-top:16px}
   .mod{font-size:17px;padding:14px 22px}
   .rodape{text-align:center}
   .rodape__grade{grid-template-columns:1fr;gap:36px;justify-items:center}

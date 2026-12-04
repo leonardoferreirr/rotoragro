@@ -20,6 +20,12 @@
 - [Manutenção e conserto do DJI Agras T30](https://www.rotoragro.com.br/manutencao-dji-agras-t30): Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motores, radar, bomba, bicos e bateria BAX501. Orçamento antes do serviço.
 - [Manutenção e conserto do DJI Agras T25](https://www.rotoragro.com.br/manutencao-dji-agras-t25): Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB800. Orçamento antes do serviço.
 - [Manutenção e conserto do DJI Agras T20P](https://www.rotoragro.com.br/manutencao-dji-agras-t20p): Conserto, revisão e teste de bateria do DJI Agras T20P em todo o Brasil: motores, radares, bombas, aspersores e bateria BAX601. Orçamento antes do serviço.
+- [Guias de problemas em drones agrícolas](https://www.rotoragro.com.br/guias): Guias para problemas comuns em drones agrícolas: bateria estufada, erro de radar, vazão baixa, queda e motor com barulho, com o que a DJI orienta.
+- [Bateria de drone estufada: o que fazer](https://www.rotoragro.com.br/bateria-de-drone-estufada): Bateria de drone agrícola estufada sai de uso na hora. Veja o que fazer agora, o que a DJI orienta e como guardar as outras baterias com segurança.
+- [Drone agrícola com erro de radar: causas e o que fazer](https://www.rotoragro.com.br/drone-agricola-com-erro-de-radar): Drone agrícola com erro de radar ou de visão: o que conferir no campo, o que a DJI orienta para limpar o radar e quando o problema é caso de oficina.
+- [Drone agrícola pulverizando pouco: vazão baixa e bico entupido](https://www.rotoragro.com.br/drone-agricola-pulverizando-pouco): Drone agrícola com vazão baixa, bico entupido ou faixa falhando: o que conferir no campo, como recalibrar a vazão e quando a bomba precisa de oficina.
+- [Drone agrícola caiu: o que fazer depois da queda](https://www.rotoragro.com.br/drone-agricola-caiu): Drone agrícola caiu? Veja o que fazer nos primeiros minutos, o que a DJI orienta sobre a bateria e o aviso da queda e o que a oficina confere antes de voar.
+- [Motor de drone agrícola com barulho ou vibração](https://www.rotoragro.com.br/motor-de-drone-agricola-com-barulho): Motor de drone agrícola com barulho, vibração ou esquentando: o que conferir nas hélices e nos motores e de quanto em quanto tempo a DJI manda trocar.
 
 ## Detalhes
 

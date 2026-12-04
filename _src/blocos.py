@@ -172,7 +172,8 @@ FAQ_DRONE = [
 
 def pag_drone():
     corpo = cabeca("Manutenção de", "drones agrícolas", f"Conserto de drones de pulverização DJI Agras e XAG{', ' + REVENDA if REVENDA else ''}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de mexer e teste antes de devolver.", "pagina-drone", "Manutenção de drones agrícolas", "oficina", "Bancada da oficina com um drone agrícola em conserto")
-    corpo += f'''<section class="secao"><div class="wrap">{tit("Os defeitos que mais", "chegam na oficina")}{lista_blocos(DEFEITOS_DRONE)}</div></section>'''
+    corpo += f'''<section class="secao"><div class="wrap">{tit("Os defeitos que mais", "chegam na oficina")}{lista_blocos(DEFEITOS_DRONE)}
+<p class="sub sub--centro guias-sub">O que conferir no campo antes de chamar a oficina:</p>{guias_pills()}</div></section>'''
     corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("Manutenção", "por modelo")}<p class="sub sub--centro">Cada drone tem as suas peças, a sua bateria e os seus erros. Veja o que a gente revisa em cada modelo.</p>{mods_html()}</div></section>'''
     corpo += como() + revisao() + perguntas_html(FAQ_DRONE) + chamada("Seu drone", "está parado?", "Mande o modelo e o que está acontecendo. Um vídeo do erro já ajuda no diagnóstico.", "pagina-drone-final")
     desc = "Conserto e manutenção de drones de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Orçamento antes do serviço."
@@ -187,11 +188,11 @@ TESTE_BATERIA = [
     ("garantia", "Carcaça e conectores", "Inchaço, trinca, conector queimado ou com folga, que são riscos no campo."),
 ]
 FAQ_BATERIA = [
-    ("Bateria estufada tem conserto?", "Na maioria dos casos, não vale o risco. A bateria estufada deve sair de uso. A gente avalia e orienta o descarte correto."),
-    ("Quanto dura uma bateria de drone agrícola?", "Depende do modelo e do uso. O fabricante informa o número de ciclos esperado, e o teste mostra quanto da vida útil ainda resta."),
+    ("Bateria estufada tem conserto?", "Na maioria dos casos, não vale o risco. A bateria estufada deve sair de uso. A gente avalia e orienta o descarte correto. Veja <a href=\"/bateria-de-drone-estufada\">o que fazer com bateria estufada</a>."),
+    ("Quanto dura uma bateria de drone agrícola?", "Depende do modelo e do uso. Na DB1560 e na DB800, a DJI dá garantia de 1.500 ciclos ou 12 meses, o que vier primeiro. O teste mostra quanto da vida útil ainda resta na sua."),
     ("Vocês testam o carregador também?", "Sim. Carregador com defeito encurta a vida da bateria, então ele entra no teste quando você manda junto."),
     ("Bateria de drone com erro no aplicativo tem conserto?", "Depende da causa. Diferença de tensão entre as células, conector com mau contato e falha de comunicação podem ter solução. Célula danificada e bateria estufada devem sair de uso. O teste mostra qual é o caso antes de você gastar com o conserto."),
-    ("Como guardar a bateria do drone na entressafra?", "Em local seco, fresco e longe do sol, sem deixar a bateria totalmente cheia nem totalmente vazia por meses. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células."),
+    ("Como guardar a bateria do drone na entressafra?", "Em local seco, entre -20 e 40 °C, fora do drone e sem deixar a bateria totalmente vazia. A DJI recomenda uma carga e descarga completa pelo menos a cada 3 meses, e a garantia cai se a bateria ficar 5 meses ou mais parada. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células."),
     *(P[q] for q in ("Vocês consertam bateria", "O orçamento sai")),
 ]
 
@@ -244,13 +245,13 @@ MODPAG = [
      ],
      "faq": [
          ("Qual é a bateria do DJI Agras T100?", "A DJI lista duas baterias de voo inteligente para o T100: a DB2160, com 41.000 mAh, 52 V e cerca de 14,7 kg, e a DB2212, com 41.000 mAh, 52 V e cerca de 15 kg. No carregador C12000 ou no gerador D14000iE, a DB2160 vai de 30% a 95% em 8 a 9 minutos."),
-         ("O T100 está com erro de radar ou não desviou de um obstáculo. O que pode ser?", "Sujeira ou dano no radar, no radar laser ou nas câmeras, cabo ou conector com falha, ou problema de calibração. A DJI lembra que o sistema precisa de luz adequada para enxergar, não desvia de objetos em movimento e que fio e estai de poste devem ser marcados como obstáculo no aplicativo. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar."),
+         ("O T100 está com erro de radar ou não desviou de um obstáculo. O que pode ser?", "Sujeira ou dano no radar, no radar laser ou nas câmeras, cabo ou conector com falha, ou problema de calibração. A DJI lembra que o sistema precisa de luz adequada para enxergar, não desvia de objetos em movimento e que fio e estai de poste devem ser marcados como obstáculo no aplicativo. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar. Veja também o <a href=\"/drone-agricola-com-erro-de-radar\">guia de erro de radar</a>."),
          ("A bateria do T100 é a mesma do T50?", "Não. O T50 usa a DB1560, com 30.000 mAh e cerca de 12,1 kg. O T100 usa a DB2160 ou a DB2212, as duas com 41.000 mAh e perto de 15 kg. Antes de comprar bateria, confira o modelo no rótulo."),
      ]},
     {"id": "t50", "nome": "DJI Agras T50", "curto": "T50", "rota": "/manutencao-dji-agras-t50",
      "capa": ("oficina", "Bancada da oficina com um drone agrícola em conserto"),
      "foto": ("agras-t50", "DJI Agras T50 pousado no chão"),
-     "fonte": "https://ag.dji.com/pt-br/t50/specs",
+     "fonte": "https://ag.dji.com/pt-br/t50/specs", "bat": True,
      "lead": "Conserto, revisão e teste de bateria do T50{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
      "desc": "Conserto, revisão e teste de bateria do DJI Agras T50 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB1560. Orçamento antes do serviço.",
      "revisa": [
@@ -275,14 +276,14 @@ MODPAG = [
          ("Controle", "RM700B, com tela de 7,02 polegadas"),
      ],
      "faq": [
-         ("Qual é a bateria do DJI Agras T50?", "É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos."),
-         ("O T50 está com erro de radar ou de visão. O que pode ser?", "Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar."),
-         ("Quantas cargas a bateria do T50 aguenta?", "Depende do uso, da temperatura e de como ela é carregada e guardada. Por isso o teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra."),
+         ("Qual é a bateria do DJI Agras T50?", "É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos. Pelo guia da bateria da DJI, a mesma DB1560 também é compatível com o T40, o T30, o T25 e o T20P."),
+         ("O T50 está com erro de radar ou de visão. O que pode ser?", "Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar. Veja também o <a href=\"/drone-agricola-com-erro-de-radar\">guia de erro de radar</a>."),
+         ("Quantas cargas a bateria do T50 aguenta?", "A DJI dá garantia de 1.500 ciclos ou 12 meses para a DB1560, o que vier primeiro, e a garantia cai se a bateria ficar 5 meses ou mais sem carregar nem descarregar. Quanto ela dura de verdade depende do uso, da temperatura e de como é carregada e guardada. O teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra."),
      ]},
     {"id": "t40", "nome": "DJI Agras T40", "curto": "T40", "rota": "/manutencao-dji-agras-t40",
      "capa": ("helice", "Técnico trocando a hélice de um drone agrícola"),
      "foto": None,
-     "fonte": "https://www.dji.com/br/t40/specs",
+     "fonte": "https://www.dji.com/br/t40/specs", "bat": True,
      "lead": "Motores, radares, pulverização e bateria do T40{rev}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de qualquer serviço e teste antes de devolver.",
      "desc": "Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motores, radares, bombas, aspersores e bateria do T40. Orçamento antes do serviço.",
      "revisa": [
@@ -303,19 +304,20 @@ MODPAG = [
          ("Gota", "De 50 a 300 μm"),
          ("Radar e visão", "Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular de 0,4 a 25 m"),
          ("Bateria", "Bateria de voo inteligente do T40 (BAX601), com 30.000 mAh, 52,22 V e cerca de 12 kg"),
+         ("Também aceita", "A DB1560, bateria do T50, segundo o guia da bateria da DJI"),
          ("Carga da bateria", "De 9 a 12 minutos no gerador D12000iE"),
          ("Voo pairado", "18 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar"),
          ("Controle", "Controle inteligente com tela de 7,02 polegadas, o mesmo do T20P"),
      ],
      "faq": [
-         ("Qual é a bateria do DJI Agras T40?", "É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos."),
+         ("Qual é a bateria do DJI Agras T40?", "É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos. O guia da bateria da DJI também lista o T40 entre os drones compatíveis com a DB1560, a bateria do T50."),
          ("O T40 aceita o kit de quatro aspersores do T50?", "Não. A DJI informa que o T40 não suporta o kit opcional de bico centrífugo e não é compatível com o sistema de pulverização do T50. Peça de pulverização precisa ser a do modelo certo."),
          ("O T40 está voando menos tempo que antes. É a bateria?", "Pode ser. Nos testes da DJI, ao nível do mar, o T40 paira 18 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar uma nova. Se ela estiver boa, o diagnóstico olha motores e hélices."),
      ]},
     {"id": "t30", "nome": "DJI Agras T30", "curto": "T30", "rota": "/manutencao-dji-agras-t30",
      "capa": ("oficina", "Bancada da oficina com um drone agrícola em conserto"),
      "foto": ("agras-t30", "DJI Agras T30 pousado no chão"),
-     "fonte": "https://ag.dji.com/pt-br/t30/specs",
+     "fonte": "https://ag.dji.com/pt-br/t30/specs", "bat": True,
      "lead": "Bomba, bicos, radares e bateria do T30{rev}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de qualquer serviço e teste antes de devolver o drone.",
      "desc": "Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motores, radar, bomba, bicos e bateria BAX501. Orçamento antes do serviço.",
      "revisa": [
@@ -336,20 +338,21 @@ MODPAG = [
          ("Gota", "De 130 a 250 μm com o bico padrão"),
          ("Radar", "Radar omnidirecional esférico RD2424R, de 1,5 a 30 m, e radar superior RD2414U"),
          ("Bateria", "BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg"),
+         ("Também aceita", "A DB1560, bateria do T50, segundo o guia da bateria da DJI"),
          ("Carga da bateria", "De 9 a 12 minutos na estação D9000i ou no carregador inteligente do T30"),
          ("Voo pairado", "20,5 minutos com 36,5 kg e 7,8 minutos com 66,5 kg de peso de decolagem"),
          ("Proteção", "IP67 no drone e IP54 na bateria"),
          ("Controle", "RM500-ENT, com tela de 5,5 polegadas, o mesmo do T10"),
      ],
      "faq": [
-         ("Qual é a bateria do DJI Agras T30?", "É a bateria de voo inteligente BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg. Segundo a DJI, a estação D9000i e o carregador inteligente do T30 carregam uma bateria por completo em 9 a 12 minutos."),
-         ("O T30 está pulverizando menos que antes. O que pode ser?", "Bico entupido ou gasto, filtro sujo, desgaste na bomba de êmbolo ou fluxômetro descalibrado. Com os 16 bicos padrão, a DJI informa vazão máxima de 7,2 L/min. Se o seu fica bem abaixo disso, o diagnóstico mede a bomba, o fluxômetro e cada bico."),
+         ("Qual é a bateria do DJI Agras T30?", "É a bateria de voo inteligente BAX501, com 29.000 mAh, 51,8 V e cerca de 10,1 kg. Segundo a DJI, a estação D9000i e o carregador inteligente do T30 carregam uma bateria por completo em 9 a 12 minutos. O guia da bateria da DJI também lista o T30 entre os drones compatíveis com a DB1560, a bateria do T50."),
+         ("O T30 está pulverizando menos que antes. O que pode ser?", "Bico entupido ou gasto, filtro sujo, desgaste na bomba de êmbolo ou fluxômetro descalibrado. Com os 16 bicos padrão, a DJI informa vazão máxima de 7,2 L/min. Se o seu fica bem abaixo disso, o diagnóstico mede a bomba, o fluxômetro e cada bico. Veja também o <a href=\"/drone-agricola-pulverizando-pouco\">guia de drone pulverizando pouco</a>."),
          ("Quanto tempo o T30 voa com uma bateria?", "Nos testes da DJI, com a bateria de 29.000 mAh, o T30 paira 20,5 minutos com 36,5 kg de peso de decolagem e 7,8 minutos com 66,5 kg. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra."),
      ]},
     {"id": "t25", "nome": "DJI Agras T25", "curto": "T25", "rota": "/manutencao-dji-agras-t25",
      "capa": ("bateria", "Bateria de drone agrícola sendo testada com multímetro"),
      "foto": None,
-     "fonte": "https://ag.dji.com/pt-br/t25/specs",
+     "fonte": "https://ag.dji.com/pt-br/t25/specs", "bat": True,
      "lead": "Conserto, revisão e teste da bateria DB800 do T25{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
      "desc": "Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB800. Orçamento antes do serviço.",
      "revisa": [
@@ -369,19 +372,20 @@ MODPAG = [
          ("Aspersores", "2 LX8060SZ"),
          ("Gota", "De 50 a 500 μm"),
          ("Radar e visão", "Radar de matriz de fase dianteiro e traseiro e visão binocular de 0,5 a 29 m"),
-         ("Bateria", "DB800, com 15.000 mAh, 52,22 V e cerca de 6,6 kg"),
+         ("Bateria", "DB800, com 15.500 mAh, 52,22 V e cerca de 6,6 kg"),
+         ("Também aceita", "A DB1560, bateria do T50, segundo o guia da bateria da DJI"),
          ("Carregador", "C8000, que carrega uma DB800 em 9 a 12 minutos"),
          ("Controle", "RM700B, com tela de 7,02 polegadas"),
      ],
      "faq": [
-         ("Qual é a bateria do DJI Agras T25?", "É a bateria de voo inteligente DB800, com 15.000 mAh, 52,22 V e cerca de 6,6 kg. Segundo a DJI, o carregador C8000 carrega uma DB800 em 9 a 12 minutos."),
-         ("A bateria do T25 é a mesma do T20P?", "Não. O T25 usa a DB800, com 15.000 mAh e cerca de 6,6 kg. O T20P usa a BAX601 de 13.000 mAh, com cerca de 6 kg. Antes de comprar bateria, confira o modelo no rótulo."),
-         ("O T25 está com vazão baixa. O que pode ser?", "Aspersor ou filtro sujo, bomba gasta, mangueira com vazamento ou calibração errada. Segundo a DJI, as 2 bombas do T25 chegam a 16 L/min com 2 aspersores. Se o seu fica bem abaixo disso, o diagnóstico mede a vazão real e encontra a causa antes de trocar qualquer peça."),
+         ("Qual é a bateria do DJI Agras T25?", "É a bateria de voo inteligente DB800, com 15.500 mAh, 52,22 V e cerca de 6,6 kg. Segundo a DJI, o carregador C8000 carrega uma DB800 em 9 a 12 minutos. O guia da bateria da DJI também lista o T25 como compatível com a DB1560, a bateria de 30.000 mAh do T50."),
+         ("A bateria do T25 serve no T20P?", "Serve. Segundo o guia da bateria da DJI, a DB800 é compatível com o T25, o T25P e o T20P. A bateria que vem com o T20P é outra, a BAX601 de 13.000 mAh. A DJI avisa que alguns carregadores precisam de atualização de firmware para carregar a DB800."),
+         ("O T25 está com vazão baixa. O que pode ser?", "Aspersor ou filtro sujo, bomba gasta, mangueira com vazamento ou calibração errada. Segundo a DJI, as 2 bombas do T25 chegam a 16 L/min com 2 aspersores. Se o seu fica bem abaixo disso, o diagnóstico mede a vazão real e encontra a causa antes de trocar qualquer peça. Veja também o <a href=\"/drone-agricola-pulverizando-pouco\">guia de drone pulverizando pouco</a>."),
      ]},
     {"id": "t20p", "nome": "DJI Agras T20P", "curto": "T20P", "rota": "/manutencao-dji-agras-t20p",
      "capa": ("helice", "Técnico trocando a hélice de um drone agrícola"),
      "foto": ("agras-t20p", "DJI Agras T20P pousado no chão"),
-     "fonte": "https://ag.dji.com/pt-br/t20p/specs",
+     "fonte": "https://ag.dji.com/pt-br/t20p/specs", "bat": True,
      "lead": "Motores, radares, pulverização e bateria do T20P{rev}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de qualquer serviço e teste antes de devolver.",
      "desc": "Conserto, revisão e teste de bateria do DJI Agras T20P em todo o Brasil: motores, radares, bombas, aspersores e bateria BAX601. Orçamento antes do serviço.",
      "revisa": [
@@ -402,17 +406,20 @@ MODPAG = [
          ("Gota", "De 50 a 300 μm"),
          ("Radar e visão", "Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular"),
          ("Bateria", "Bateria de voo inteligente do T20P (BAX601), com 13.000 mAh, 52,22 V e cerca de 6 kg"),
+         ("Também aceita", "A DB800, de 15.500 mAh, e a DB1560, de 30.000 mAh, segundo o guia da bateria da DJI"),
          ("Carga da bateria", "De 9 a 12 minutos no gerador D6000i ou no carregador CSX602-4500"),
          ("Voo pairado", "14,5 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar"),
          ("Controle", "RM700, com tela de 7,02 polegadas, o mesmo do T40"),
      ],
      "faq": [
          ("Qual é a bateria do DJI Agras T20P?", "É a bateria de voo inteligente do T20P, modelo BAX601, com 13.000 mAh, 52,22 V e cerca de 6 kg. Segundo a DJI, no gerador D6000i ou no carregador CSX602-4500 ela carrega por completo em 9 a 12 minutos."),
-         ("A bateria do T20P é a mesma do T25 ou do T40?", "Não. O T20P usa a BAX601 de 13.000 mAh, com cerca de 6 kg. O T25 usa a DB800, de 15.000 mAh, e o T40 usa uma BAX601 de 30.000 mAh, com cerca de 12 kg. Antes de comprar bateria, confira o modelo no rótulo."),
+         ("Quais baterias servem no T20P?", "A que vem com ele é a BAX601 de 13.000 mAh, com cerca de 6 kg. Segundo o guia da bateria da DJI, o T20P também é compatível com a DB800, de 15.500 mAh, a bateria do T25, e com a DB1560, de 30.000 mAh, a bateria do T50. A DJI avisa que alguns carregadores precisam de atualização de firmware para carregar essas duas."),
          ("Quanto tempo o T20P voa com uma bateria?", "Nos testes da DJI, ao nível do mar, com vento fraco e 25 °C, o T20P paira 14,5 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra."),
      ]},
 ]
-FICHAS = {m["rota"]: (m["nome"], m["fonte"], m["ficha"]) for m in MODPAG}
+PDF_BATERIA = "https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf"
+PDF_MANUAL = "https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf"
+FICHAS = {m["rota"]: (m["nome"], m["fonte"] + (" e " + PDF_BATERIA if m.get("bat") else ""), m["ficha"]) for m in MODPAG}
 
 
 def mods_html():
@@ -429,12 +436,299 @@ def pag_modelo(m):
     foto_ = ""
     if m["foto"]:
         foto_ = f'<div class="ficha__foto"><img src="/assets/img/drones/{m["foto"][0]}.webp" width="720" height="540" alt="{m["foto"][1]}" loading="lazy" decoding="async"></div>'
+    fonte = f'<a href="{m["fonte"]}" target="_blank" rel="noopener">ficha técnica do {nome} no site da DJI</a>'
+    fonte = (f'Fontes: {fonte} e <a href="{PDF_BATERIA}" target="_blank" rel="noopener">guia da bateria DB1560 e DB800</a>, consultados em dezembro de 2026.'
+             if m.get("bat") else f"Fonte: {fonte}, consultada em dezembro de 2026.")
     corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("Ficha técnica", "do " + c)}
 <p class="sub sub--centro">Os números oficiais da DJI que mais aparecem no conserto e no teste de bateria.</p>
 <div class="ficha{"" if foto_ else " ficha--so"}">{foto_}<div><dl>{linhas}</dl>
-<p class="ficha__fonte">Fonte: <a href="{m["fonte"]}" target="_blank" rel="noopener">ficha técnica do {nome} no site da DJI</a>, consultada em dezembro de 2026.</p></div></div></div></section>'''
+<p class="ficha__fonte">{fonte}</p></div></div></div></section>'''
     faq = [faq_revenda(c), *m["faq"], *(P[q] for q in ("O orçamento sai", "Quanto tempo"))]
     corpo += revisao() + perguntas_html(faq) + chamada(f"Seu {c}", "está parado?", "Mande o que está acontecendo. Uma foto do erro no aplicativo ou um vídeo já ajudam no diagnóstico.", ctx + "-final")
     lds = (ld(servico_ld(f"Manutenção do {nome}", m["rota"], m["desc"])) + ld(faq_ld(faq))
            + ld(migalhas_ld([("Início", "/"), ("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas"), (nome, m["rota"])])))
     return pagina(f"Manutenção e conserto do {nome} | Rotor Agro", m["desc"], corpo, m["rota"], lds)
+
+
+# ------------------------------------------------------------------ guias por problema
+# O que vem marcado como "a DJI orienta" sai do manual do usuário do T50/T25 (PT-BR, v1.0), do guia da bateria DB1560/DB800,
+# das perguntas frequentes do T50 e da ficha do T100, lidos em 04/12/2026. O resto é orientação de oficina, sem atribuir à DJI.
+F_MANUAL = ("manual do usuário do T50 e do T25", PDF_MANUAL)
+F_BATERIA = ("guia da bateria DB1560 e DB800", PDF_BATERIA)
+F_FAQ50 = ("perguntas frequentes do T50", "https://ag.dji.com/pt-br/t50/faq")
+F_T100 = ("ficha técnica do T100", "https://ag.dji.com/pt-br/t100/specs")
+GUIA_PUBLICADO = "2026-12-04"
+
+GUIAS = [
+    {"id": "bateria-estufada", "rota": "/bateria-de-drone-estufada", "curto": "Bateria estufada", "icone": "bateria",
+     "titulo": "Bateria de drone estufada: o que fazer",
+     "h1": ("Bateria de drone", "estufada"),
+     "capa": ("bateria", "Bateria de drone agrícola sendo testada com multímetro"),
+     "card": ("Bateria estufada", "Carcaça inchada, vazando ou deformada. O que fazer agora e como evitar nas outras."),
+     "desc": "Bateria de drone agrícola estufada sai de uso na hora. Veja o que fazer agora, o que a DJI orienta e como guardar as outras baterias com segurança.",
+     "lead": "Pare de usar e não carregue. Desligue, tire do drone e do carregador e deixe a bateria numa área aberta, longe de pessoas e de material que pega fogo. Não fure nem desmonte.",
+     "zap": "estou com uma bateria de drone estufada.",
+     "tit_passos": ("O que fazer", "agora"),
+     "passos": [
+         ("Pare de usar e não carregue", "Bateria inchada, vazando ou danificada não volta para o drone nem para o carregador, nem para terminar a aplicação do dia."),
+         ("Desligue e desconecte", "Tire a bateria do drone, do carregador e do gerador. Sempre levante pela alça, sem apertar a carcaça."),
+         ("Deixe numa área aberta", "Longe de pessoas, do galpão e de material que pega fogo, como palha, madeira, combustível e defensivo."),
+         ("Não fure nem desmonte", "Furar ou abrir a bateria pode causar vazamento, fogo ou explosão. O líquido de dentro é corrosivo."),
+         ("Teste as outras do lote", "Se uma estufou, vale conferir as que foram carregadas e guardadas do mesmo jeito antes da próxima aplicação."),
+     ],
+     "tit_causas": ("Por que a bateria", "estufa"),
+     "causas": [
+         ("prazo", "Calor", "Bateria no sol, dentro do carro ou carregada ainda quente, logo depois do voo."),
+         ("bateria", "Descarga profunda", "Voar até a bateria acabar ou guardar a bateria vazia por meses danifica as células."),
+         ("helice", "Queda ou pancada", "Uma batida pode danificar as células por dentro, mesmo sem marca na carcaça."),
+         ("bico", "Água e calda", "Líquido e umidade corroem as células e os conectores."),
+         ("placa", "Carregador errado", "Carregador com defeito ou que não é o indicado para aquela bateria."),
+         ("diagnostico", "Fim da vida útil", "Com os ciclos, as células se desgastam e a bateria fica mais sensível a calor e carga."),
+     ],
+     "dji": [
+         ("Bateria inchada", "Não use bateria inchada, vazando ou danificada."),
+         ("Bateria que caiu", "Não use bateria que caiu. Depois de um acidente, a bateria deve ser trocada."),
+         ("Calor", "Não use nem carregue perto de fonte de calor e não deixe a bateria dentro do carro em dia quente."),
+         ("Depois do voo", "A bateria sai quente do voo. Carregue no dissipador de calor refrigerado a ar, senão o carregamento pode ser bloqueado."),
+         ("Carga mínima", "Não voe com a bateria abaixo de 15%."),
+         ("Fogo", "Incêndio de bateria se apaga com água, areia ou extintor de pó seco."),
+         ("Descarte", "Bateria que não pode ser descarregada por completo não vai para caixa de reciclagem comum: procure uma empresa de reciclagem de baterias."),
+         ("Garantia", "A DB1560 e a DB800 têm garantia de 1.500 ciclos ou 12 meses, o que vier primeiro. Se a bateria ficar 5 meses ou mais sem carregar nem descarregar, perde a garantia."),
+     ],
+     "fontes": [F_BATERIA, F_MANUAL],
+     "faq": [
+         ("Bateria estufada tem conserto?", "Não vale o risco. A DJI orienta não usar bateria inchada, vazando ou danificada. Ela sai de uso e vai para o descarte correto. O que vale fazer é testar as outras baterias, para saber se o problema ficou só nessa."),
+         ("Dá para usar a bateria estufada até o fim da safra?", "Não. Bateria estufada pode pegar fogo carregando ou em voo, e um incêndio no galpão ou na lavoura custa muito mais que uma bateria nova."),
+         ("Como evitar que a bateria do drone estufe?", "Deixe a bateria esfriar antes de carregar, ou use o dissipador de calor refrigerado a ar. Não voe abaixo de 15% de carga, não deixe a bateria no sol nem dentro do carro e, na entressafra, não guarde a bateria vazia."),
+         ("Como guardar a bateria do drone na entressafra?", "Em lugar seco, entre -20 e 40 °C, fora do drone e sem deixar a bateria totalmente vazia. Para mais de 3 meses parada, a DJI recomenda um saco de segurança para bateria e uma carga e descarga completa pelo menos a cada 3 meses."),
+         ("Onde descartar bateria de drone estufada?", "Em empresa de reciclagem de baterias ou ponto de coleta que aceite bateria de lítio, nunca no lixo comum. Se tiver dúvida, chame a gente no WhatsApp que a gente orienta o caminho."),
+     ],
+     "chamada": ("Bateria estufada", "ou fraca?", "Mande a foto da bateria e do rótulo. A gente avalia e testa as outras do lote.")},
+
+    {"id": "erro-de-radar", "rota": "/drone-agricola-com-erro-de-radar", "curto": "Erro de radar", "icone": "campo",
+     "titulo": "Drone agrícola com erro de radar: causas e o que fazer",
+     "h1": ("Drone agrícola com", "erro de radar"),
+     "capa": ("diagnostico", "Diagnóstico de drone agrícola no computador da oficina"),
+     "card": ("Erro de radar", "Sem acompanhamento de terreno nem desvio de obstáculo. O que conferir no campo."),
+     "desc": "Drone agrícola com erro de radar ou de visão: o que conferir no campo, o que a DJI orienta para limpar o radar e quando o problema é caso de oficina.",
+     "lead": "Fotografe o erro, desligue o drone e limpe a tampa do radar e as câmeras com pano úmido e macio. Se o erro voltar com tudo limpo e sem trinca, o problema está no módulo, no cabo ou no conector.",
+     "zap": "meu drone está com erro de radar.",
+     "tit_passos": ("O que conferir", "no campo"),
+     "passos": [
+         ("Fotografe o erro", "Tire foto da mensagem no aplicativo antes de reiniciar. Ela economiza tempo no diagnóstico."),
+         ("Desligue e limpe", "Com o drone desligado, limpe a tampa do radar com pano úmido e macio e deixe secar ao ar. Nas câmeras de visão, tire primeiro a areia maior e depois passe pano limpo e macio."),
+         ("Confira a tampa", "Trinca, lasca, amassado ou deformação na tampa do radar já é motivo para não voar no automático."),
+         ("Olhe o lugar do voo", "Luz fraca, terreno sem textura, vários drones perto um do outro e área com fio de energia atrapalham o radar e as câmeras."),
+         ("Voltou o erro? Não insista", "Com tudo limpo e inteiro, o erro que continua pede diagnóstico. Voar sem radar no automático é arriscar o drone."),
+     ],
+     "tit_causas": ("O que causa", "erro de radar"),
+     "causas": [
+         ("campo", "Sujeira e calda", "Poeira, barro e resto de calda na tampa do radar ou nas lentes das câmeras."),
+         ("helice", "Pancada ou queda", "Tampa trincada, módulo desalinhado ou suporte do radar torto depois de uma batida."),
+         ("placa", "Cabo e conector", "Mau contato no cabo ou no conector do radar, que aparece depois de chuva, lavagem ou muita vibração."),
+         ("drone", "Condição do voo", "Luz fraca, terreno liso, outros drones perto e fio de energia na área."),
+         ("diagnostico", "Firmware", "Drone ou controle com versão desatualizada, que vale conferir antes de trocar peça."),
+         ("motor", "Módulo com defeito", "Quando nada disso resolve, o próprio módulo do radar pode ter falhado."),
+     ],
+     "dji": [
+         ("Cuidado", "O radar é um instrumento de precisão. Não aperte, não toque e não bata no módulo."),
+         ("Antes de voar", "Confira se o radar está limpo e se a tampa não está rachada, lascada, afundada ou deformada."),
+         ("Limpeza do radar", "Limpe a tampa com pano úmido e macio e deixe secar ao ar antes de voar de novo."),
+         ("Câmeras", "Com o drone desligado, tire primeiro cascalho e areia maiores e depois limpe a lente com pano limpo e macio."),
+         ("Quando funciona", "O desvio de obstáculo e o acompanhamento de terreno funcionam em rota AB e em operação automática, não em rota manual, e pedem luz moderada, terreno com textura e câmeras sem mancha."),
+         ("Vários drones", "A sensibilidade do radar pode cair quando vários drones voam perto um do outro."),
+         ("Fios", "O desvio de obstáculo não é recomendado perto de fio de energia ou cabo de sustentação. No T100, fios e estais devem ser marcados como obstáculo no aplicativo."),
+     ],
+     "fontes": [F_MANUAL, F_FAQ50, F_T100],
+     "faq": [
+         ("Dá para voar com o radar dando erro?", "Não é recomendado. Sem radar, o drone perde o acompanhamento de terreno e o desvio de obstáculo, e a DJI pede que o radar esteja limpo e inteiro antes de cada voo."),
+         ("O drone desviou de tudo, mas bateu num fio. É defeito do radar?", "Nem sempre. A DJI informa que o desvio de obstáculo não é recomendado perto de fio de energia e cabo de sustentação, e na ficha do T100 pede que fios e estais sejam marcados como obstáculo no aplicativo. Depois da batida, vale revisar o drone inteiro."),
+         ("Quanto custa consertar o radar do drone?", "Depende da causa. Limpeza, conector, cabo, tampa e módulo inteiro têm custos bem diferentes. Por isso o diagnóstico vem primeiro, com o orçamento antes de qualquer serviço."),
+         P["Quanto tempo"],
+     ],
+     "chamada": ("Erro de radar", "que não sai?", "Mande a foto do erro no aplicativo e o modelo do drone.")},
+
+    {"id": "pulverizando-pouco", "rota": "/drone-agricola-pulverizando-pouco", "curto": "Drone pulverizando pouco", "icone": "bico",
+     "titulo": "Drone agrícola pulverizando pouco: vazão baixa e bico entupido",
+     "h1": ("Drone pulverizando", "pouco ou falhando"),
+     "capa": ("bicos", "Bicos de um drone agrícola pulverizando sobre a lavoura"),
+     "card": ("Pulverizando pouco", "Vazão baixa, faixa falhando ou área que não fecha com a calda."),
+     "desc": "Drone agrícola com vazão baixa, bico entupido ou faixa falhando: o que conferir no campo, como recalibrar a vazão e quando a bomba precisa de oficina.",
+     "lead": "Comece pelo simples: limpe o filtro do tanque, os aspersores e as mangueiras e procure vazamento. Depois recalibre o medidor de vazão no aplicativo. Se a vazão continuar baixa, é hora de testar a bomba.",
+     "zap": "meu drone está pulverizando pouco.",
+     "tit_passos": ("O que conferir", "no campo"),
+     "passos": [
+         ("Passe água limpa", "Encha o tanque com água limpa e pulverize até esvaziar. No fim do dia de aplicação, a DJI manda repetir mais duas vezes."),
+         ("Limpe filtro e aspersores", "Tire o filtro e os aspersores, limpe as obstruções e deixe de molho em água limpa."),
+         ("Confira mangueiras e conexões", "Vazamento, dobra ou conector frouxo deixam entrar ar e derrubam a vazão."),
+         ("Recalibre o medidor de vazão", "Pelo aplicativo, com cerca de 2 litros de água no tanque. Recalibre sempre que trocar para uma calda mais grossa ou mais fina."),
+         ("Continua baixa? Diagnóstico", "Bomba, disco do aspersor e medidor de vazão se gastam com as horas de uso e precisam de teste na bancada."),
+     ],
+     "tit_causas": ("O que derruba", "a vazão"),
+     "causas": [
+         ("bico", "Filtro e aspersor entupidos", "Resto de calda seca, pó molhável e sujeira da água fecham o filtro e o aspersor."),
+         ("diagnostico", "Medidor de vazão descalibrado", "O aplicativo calcula a dose errada e a área não fecha com o volume de calda."),
+         ("motor", "Bomba gasta", "Com as horas de uso, a bomba perde força e não entrega a vazão de antes."),
+         ("placa", "Mangueira e conexão", "Vazamento, dobra ou conector frouxo no caminho da calda."),
+         ("revisao", "Disco do aspersor gasto", "Com o disco centrífugo gasto, a gota sai irregular e a faixa falha."),
+         ("campo", "Calda diferente", "Produto mais grosso ou mistura nova muda a vazão real até o medidor ser recalibrado."),
+     ],
+     "dji": [
+         ("Fim do dia", "Encha o tanque com água limpa ou com água e sabão e pulverize até esvaziar. Repita mais duas vezes."),
+         ("Aspersores", "Tire o protetor e os aspersores do tanque, limpe as obstruções e deixe de molho em água limpa por 12 horas."),
+         ("Quando limpar", "Só depois que o drone voltar à temperatura normal, nunca logo depois da aplicação."),
+         ("A cada 100 voos ou 20 horas", "Confira a atomização dos aspersores, limpe bem os discos centrífugos e troque o filtro do tanque. Com pulverização muito fraca, troque os discos."),
+         ("Todo dia", "Mangueiras e conectores das mangueiras são conferidos antes de começar a operação."),
+         ("Recalibrar a vazão", "Ao trocar para um líquido de viscosidade diferente ou quando o erro entre a área real e a teórica passar de 15%."),
+         ("Vida útil", "Troca recomendada do aspersor e da mangueira depois de 1.000 horas de uso."),
+     ],
+     "fontes": [F_MANUAL],
+     "faq": [
+         ("Como calibrar a vazão do drone DJI?", "No T50 e no T25, a DJI orienta colocar cerca de 2 litros de água no tanque, abrir a calibração do sistema de pulverização no aplicativo e calibrar o medidor de vazão. O resultado aparece no aplicativo. Se a calibração falhar, a notificação mostra o motivo."),
+         ("Por que a área aplicada não bate com o volume de calda?", "Uma das causas é o medidor de vazão fora de calibração, principalmente depois de trocar de produto. A DJI manda recalibrar quando o erro entre a área real e a teórica passa de 15%. Se continuar depois da calibração, vale testar a bomba e os aspersores."),
+         ("Precisa trocar a bomba?", "Só depois do teste. Filtro sujo, aspersor entupido e mangueira com vazamento derrubam a vazão do mesmo jeito que uma bomba gasta, e custam bem menos para resolver."),
+         ("Vocês calibram a pulverização?", "Sim. Bicos, bomba, mangueiras e medidor de vazão são conferidos e calibrados para a calda cair na dose certa."),
+     ],
+     "chamada": ("Vazão baixa", "que não resolve?", "Mande o modelo do drone e o que já foi conferido.")},
+
+    {"id": "drone-caiu", "rota": "/drone-agricola-caiu", "curto": "Drone que caiu", "icone": "helice",
+     "titulo": "Drone agrícola caiu: o que fazer depois da queda",
+     "h1": ("Drone agrícola caiu:", "o que fazer agora"),
+     "capa": ("helice", "Técnico trocando a hélice de um drone agrícola"),
+     "card": ("Drone que caiu", "Os primeiros minutos depois da queda, o que guardar e o que a oficina confere."),
+     "desc": "Drone agrícola caiu? Veja o que fazer nos primeiros minutos, o que a DJI orienta sobre a bateria e o aviso da queda e o que a oficina confere antes de voar.",
+     "lead": "Espere as hélices pararem, desligue e tire a bateria, e afaste a bateria de pessoas e de material que pega fogo. Não religue para testar. Fotografe tudo e não apague o registro do voo.",
+     "zap": "meu drone caiu e preciso de uma avaliação.",
+     "tit_passos": ("O que fazer", "depois da queda"),
+     "passos": [
+         ("Segurança primeiro", "Espere as hélices pararem antes de chegar perto. Desligue o drone e tire a bateria."),
+         ("Separe a bateria", "A DJI orienta não usar bateria que caiu. Deixe em área aberta, longe de pessoas e de material que pega fogo, e observe se esquenta, solta fumaça ou estufa."),
+         ("Não religue para testar", "Ligar e decolar para ver se está tudo bem pode transformar um braço trincado em perda total."),
+         ("Fotografe e guarde as peças", "Fotos do drone, do local e das peças soltas. Guarde tudo que quebrou."),
+         ("Salve o registro do voo", "Não apague nada do aplicativo. A DJI pede que a queda descontrolada seja informada em até 2 dias úteis, com os dados do voo."),
+         ("Revisão completa antes de voar", "Todas as partes do drone precisam ser inspecionadas e reparadas antes do próximo voo."),
+     ],
+     "tit_causas": ("O que a oficina", "confere"),
+     "causas": [
+         ("helice", "Hélices e braços", "Hélice trincada, braço torto e conector do braço com folga."),
+         ("motor", "Motores e bases", "Eixo empenado, rolamento batido e base do motor danificada."),
+         ("campo", "Radar e câmeras", "Tampa e suporte do radar e lentes das câmeras de visão."),
+         ("placa", "Placas e conectores", "Controladores, cabos e conectores que soltaram ou trincaram no impacto."),
+         ("bico", "Tanque e pulverização", "Tanque, mangueiras, bomba e aspersores, principalmente se o drone caiu carregado."),
+         ("bateria", "Bateria", "A bateria que estava no drone na queda sai de uso, como orienta a DJI."),
+     ],
+     "dji": [
+         ("Depois de acidente", "Inspecione todas as partes do drone e faça os reparos e trocas necessários antes do próximo voo."),
+         ("Bateria", "Depois de um acidente, a bateria não deve ser usada de novo. Não use bateria que caiu."),
+         ("Bateria na água", "Se a bateria cair na água com o drone em voo, tire na hora, deixe em área aberta e segura e não use de novo."),
+         ("Aviso da queda", "Queda descontrolada ou drone que voou para longe deve ser informado à DJI em até 2 dias úteis, com o envio dos dados do voo."),
+         ("Motor", "O motor e a base do motor devem ser inspecionados sempre que sofrerem pancada."),
+         ("Registro do voo", "No T100, a DJI informa que a responsabilidade por uma colisão pode ser definida pela análise dos registros do voo."),
+     ],
+     "fontes": [F_MANUAL, F_BATERIA, F_T100],
+     "faq": [
+         ("Drone agrícola que caiu tem conserto?", "Muitas vezes, sim. Depende do que quebrou: hélice e braço são trocas simples, placa e motor pesam mais no orçamento. O diagnóstico mostra o que foi atingido e quanto custa antes de você decidir."),
+         ("A bateria que estava no drone pode ser usada de novo?", "Não. A DJI orienta não usar bateria que caiu e trocar a bateria depois de um acidente. Mesmo sem marca por fora, as células podem ter sido danificadas."),
+         ("Preciso avisar a DJI sobre a queda?", "Segundo o manual do T50 e do T25, sim: queda descontrolada deve ser informada à DJI em até 2 dias úteis, com o envio dos dados do voo. Por isso o registro do voo não pode ser apagado."),
+         P["O orçamento sai"],
+     ],
+     "chamada": ("O drone", "caiu?", "Mande as fotos do drone e do local. O orçamento sai antes do conserto.")},
+
+    {"id": "motor-barulho", "rota": "/motor-de-drone-agricola-com-barulho", "curto": "Motor com barulho", "icone": "motor",
+     "titulo": "Motor de drone agrícola com barulho ou vibração",
+     "h1": ("Motor de drone com", "barulho ou vibração"),
+     "capa": ("oficina", "Bancada da oficina com um drone agrícola em conserto"),
+     "card": ("Motor com barulho", "Vibração no voo, motor áspero ou esquentando mais que os outros."),
+     "desc": "Motor de drone agrícola com barulho, vibração ou esquentando: o que conferir nas hélices e nos motores e de quanto em quanto tempo a DJI manda trocar.",
+     "lead": "Pouse, tire a bateria e confira as hélices: trinca, lasca, folga e calda seca desbalanceiam o rotor. Depois gire cada motor com a mão. Se algum estiver áspero ou com folga, é caso de oficina.",
+     "zap": "o motor do meu drone está com barulho ou vibração.",
+     "tit_passos": ("O que conferir", "antes de voar"),
+     "passos": [
+         ("Pouse e tire a bateria", "Não continue a aplicação com vibração. Sem a bateria, o drone fica seguro para inspecionar."),
+         ("Confira as hélices", "Trinca, lasca, ponta gasta, hélice solta ou resto de calda seca."),
+         ("Gire os motores com a mão", "Motor bom gira liso. Áspero, com estalo ou com folga no eixo indica rolamento ou eixo com problema."),
+         ("Limpe motor e hélice", "Poeira e calda nos motores, hélices e dissipadores saem com pano úmido e depois pano seco."),
+         ("Guarde o vídeo do barulho", "Se tiver um vídeo do voo com o som, mande junto. Ele ajuda muito no diagnóstico."),
+     ],
+     "tit_causas": ("O que causa", "barulho e vibração"),
+     "causas": [
+         ("helice", "Hélice danificada", "Trinca, lasca, ponta gasta ou calda seca tiram a hélice de balanço."),
+         ("motor", "Rolamento gasto", "O motor fica áspero, faz ruído metálico e esquenta mais que os outros."),
+         ("drone", "Eixo empenado", "Depois de uma batida, o eixo pode entortar e o rotor gira torto."),
+         ("revisao", "Folga na fixação", "Adaptador da hélice, parafusos do braço ou base do motor com folga."),
+         ("placa", "Controlador do motor", "Controlador travando ou esquentando demais causa falha e corte no motor."),
+         ("prazo", "Horas de uso", "Motor, hélice e base do motor têm vida útil em horas e passam do ponto sem avisar."),
+     ],
+     "dji": [
+         ("Hélices", "Troque hélice gasta e confira se há hélice solta a cada 100 voos ou 20 horas de voo."),
+         ("Inspeção do motor", "Primeira inspeção depois de 100 voos e, depois, a cada 100 horas. Também quando o controlador travar, a temperatura do motor ou do controlador ficar anormal ou o motor sofrer pancada."),
+         ("Vida útil", "Troca recomendada do motor depois de 1.000 horas de uso, da hélice depois de 700 e da base do motor depois de 500."),
+         ("Controlador do motor", "Inspeção a cada 6 meses e troca recomendada depois de 36 meses de uso."),
+         ("Fixação", "Adaptador da hélice conferido antes de cada dia de operação e parafusos dos braços todo mês."),
+         ("Limpeza", "Poeira e calda nos motores, hélices e dissipadores saem com pano úmido e, depois, pano seco."),
+     ],
+     "fontes": [F_MANUAL],
+     "faq": [
+         ("Dá para continuar voando com o motor fazendo barulho?", "Não é uma boa ideia. Vibração acelera o desgaste do motor, do controlador e dos braços, e um motor que para em voo derruba o drone carregado de calda."),
+         ("De quanto em quanto tempo trocar a hélice do drone agrícola?", "No T50 e no T25, a DJI recomenda trocar a hélice depois de 700 horas de uso e conferir desgaste e folga a cada 100 voos ou 20 horas. Hélice trincada ou lascada sai na hora, seja qual for o tempo de uso."),
+         ("Quando trocar o motor do drone agrícola?", "No T50 e no T25, a DJI recomenda trocar o motor depois de 1.000 horas de uso e inspecionar a cada 100 horas. Motor com rolamento gasto ou eixo empenado pode precisar de troca antes disso."),
+         P["Quanto custa"],
+     ],
+     "chamada": ("Motor fazendo", "barulho?", "Mande um vídeo com o som e o modelo do drone.")},
+]
+GUIA_ROTAS = {g["rota"] for g in GUIAS}
+
+
+def guias_pills(excluir=None):
+    return '<nav class="mods" aria-label="Guias por problema">' + "".join(
+        f'<a class="mod" href="{g["rota"]}"><span>{g["curto"]}</span>{SETA}</a>' for g in GUIAS if g["id"] != excluir) + "</nav>"
+
+
+def fontes_html(fontes):
+    links = [f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in fontes]
+    juntas = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " e " + links[-1]
+    return f'{"Fonte" if len(links) == 1 else "Fontes"}: {juntas}, da DJI, {"consultado" if len(links) == 1 else "consultados"} em dezembro de 2026.'
+
+
+def artigo_ld(g):
+    url = DOMINIO + g["rota"]
+    return {"@context": "https://schema.org", "@type": "Article", "@id": url + "#artigo", "headline": g["titulo"], "description": g["desc"],
+            "url": url, "inLanguage": "pt-BR", "datePublished": GUIA_PUBLICADO, "dateModified": date.today().isoformat(),
+            "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "mainEntityOfPage": {"@id": url + "#pagina"},
+            "image": f'{DOMINIO}/assets/img/fotos/{g["capa"][0]}-largo-1600.webp',
+            "citation": [u for _, u in g["fontes"]], "about": "Manutenção de drones agrícolas"}
+
+
+def pag_guia(g):
+    ctx = "guia-" + g["id"]
+    corpo = cabeca(g["h1"][0], g["h1"][1], g["lead"], ctx, g["curto"], g["capa"][0], g["capa"][1], meio=("Guias", "/guias"))
+    etapas = "".join(f'<li class="rv" style="--i:{i}"><b>{t}</b><p>{d}</p></li>' for i, (t, d) in enumerate(g["passos"]))
+    corpo += f'<section class="secao secao--branca"><div class="wrap estreito">{tit(*g["tit_passos"])}<ol class="etapas">{etapas}</ol></div></section>'
+    corpo += f'<section class="secao"><div class="wrap">{tit(*g["tit_causas"])}{lista_blocos(g["causas"])}</div></section>'
+    linhas = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in g["dji"])
+    corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("O que a DJI", "orienta")}
+<p class="sub sub--centro">Tirado do material oficial da DJI, quase todo do manual do T50 e do T25. Para outros modelos, confira o manual do seu drone.</p>
+<div class="ficha ficha--so"><div><dl>{linhas}</dl><p class="ficha__fonte">{fontes_html(g["fontes"])}</p></div></div></div></section>'''
+    corpo += f'<section class="secao"><div class="wrap">{tit("Outros", "problemas comuns")}{guias_pills(g["id"])}</div></section>'
+    corpo += perguntas_html(g["faq"]) + chamada(*g["chamada"], ctx + "-final")
+    lds = (ld(artigo_ld(g)) + ld(faq_ld(g["faq"]))
+           + ld(migalhas_ld([("Início", "/"), ("Guias", "/guias"), (g["curto"], g["rota"])])))
+    return pagina(f'{g["titulo"]} | Rotor Agro', g["desc"], corpo, g["rota"], lds)
+
+
+GUIAS_CARDS = [(g["icone"], g["card"][0], g["card"][1], g["rota"]) for g in GUIAS] + [
+    ("diagnostico", "Bateria durando pouco", "Autonomia caindo ou erro de bateria no aplicativo. Como funciona o teste.", "/conserto-de-bateria-de-drone")]
+GUIAS_DESC = "Guias para problemas comuns em drones agrícolas: bateria estufada, erro de radar, vazão baixa, queda e motor com barulho, com o que a DJI orienta."
+
+
+def pag_guias():
+    corpo = cabeca("Guias de problemas", "em drones agrícolas", "O que fazer quando o drone ou a bateria dão problema no campo, com o que a DJI orienta e o que a oficina confere.",
+                   "guias", "Guias", "diagnostico", "Diagnóstico de drone agrícola no computador da oficina")
+    cards = "".join(f'''<a class="bloco bloco--link rv" style="--i:{n}" href="{u}"><span class="bloco__ic">{icone(i)}</span><h3>{t}</h3><p>{d}</p><span class="bloco__mais">Ler o guia {SETA}</span></a>'''
+                    for n, (i, t, d, u) in enumerate(GUIAS_CARDS))
+    corpo += f'<section class="secao"><div class="wrap">{tit("Qual é", "o problema?")}<div class="blocos">{cards}</div></div></section>'
+    corpo += como() + chamada("Não achou", "o seu problema?", "Mande o modelo do drone e o que está acontecendo.", "guias-final")
+    lista = {"@context": "https://schema.org", "@type": "ItemList", "name": "Guias de problemas em drones agrícolas",
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["titulo"], "url": DOMINIO + g["rota"]} for i, g in enumerate(GUIAS)]}
+    lds = ld(lista) + ld(migalhas_ld([("Início", "/"), ("Guias", "/guias")]))
+    return pagina("Guias de problemas em drones agrícolas | Rotor Agro", GUIAS_DESC, corpo, "/guias", lds)
