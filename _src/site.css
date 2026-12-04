@@ -259,6 +259,7 @@ body.escura{background:var(--ve);color:var(--be)}
 .rodape__logo{width:240px;height:auto}
 .rodape p{font-size:15px;opacity:.75;margin-top:22px;max-width:380px}
 .rodape__tit{font-family:var(--tit);font-size:15px;color:var(--li);opacity:1!important;margin:0!important}
+.rodape__tit--contato{margin-top:34px!important}
 .rodape ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:15px}
 .rodape ul a{text-decoration:none;opacity:.82}
 .rodape ul a:hover{opacity:1;color:var(--li)}

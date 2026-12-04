@@ -55,9 +55,13 @@ SINAIS = [("A autonomia cai.", "O drone cobre menos hectares com a mesma carga."
           ("A bateria estufa.", "Carcaça inchada ou com trinca não volta para o campo."),
           ("As células desequilibram.", "O aplicativo mostra diferença de tensão entre elas ou avisa erro de bateria.")]
 
+def junta(itens):
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
 FAQ_HOME = [
     ("Vocês atendem drone comprado em qualquer revenda?", "Sim. A Rotor Agro faz a manutenção de drones agrícolas de qualquer revenda. O que importa é o modelo, não onde ele foi comprado."),
-    ("Quais drones vocês consertam?", "Drones de pulverização DJI Agras (" + ", ".join(m.split()[-1] for m in MODELOS if m.startswith("DJI"))[::-1].replace(" ,", " e ", 1)[::-1] + ") e XAG (" + " e ".join(m.split()[-1] for m in MODELOS if m.startswith("XAG")) + "), além das baterias e dos carregadores desses modelos."),
+    ("Quais drones vocês consertam?", "Drones de pulverização DJI Agras (" + junta([m.replace("DJI Agras ", "") for m in MODELOS if m.startswith("DJI")]) + ") e XAG (" + junta([m.replace("XAG ", "") for m in MODELOS if m.startswith("XAG")]) + "), além das baterias e dos carregadores desses modelos."),
     ("Quanto custa o conserto de um drone agrícola?", "Depende do defeito e das peças. Por isso o primeiro passo é o diagnóstico: você recebe o que foi encontrado e o orçamento, e decide se o conserto vale a pena antes de qualquer serviço."),
     ("Meu drone deu erro no aplicativo. O que eu faço?", "Fotografe a mensagem de erro, não insista no voo e chame no WhatsApp com o modelo do drone. Com a foto do erro e um vídeo do problema, a gente orienta o próximo passo e diz se o drone precisa vir para a oficina."),
     ("O orçamento sai antes do conserto?", "Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação."),
@@ -207,12 +211,13 @@ def pag_bateria():
 
 
 # ------------------------------------------------------------------ páginas por modelo
-# Números da ficha técnica oficial da DJI (ag.dji.com/pt-br/<modelo>/specs), conferidos em 04/12/2026.
-# Nada aqui vem de revendedor: ciclos de bateria e compatibilidade entre baterias de modelos diferentes ficam de fora até a DJI publicar.
-def faq_revenda(curto):
+# Números da ficha técnica oficial de cada fabricante, conferidos em 04/12/2026: DJI em ag.dji.com/pt-br/<modelo>/specs,
+# XAG em xa.com/en/<modelo>/<modelo>specs e na página do produto (ciclos e aviso de bateria). Nada aqui vem de revendedor.
+def faq_revenda(m):
+    nome, curto = m["nome"], m["curto"]
     if ATENDE_QUALQUER_REVENDA:
-        return (f"Vocês consertam DJI Agras {curto} comprado em qualquer revenda?", f"Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende {curto} de todo o Brasil.")
-    return (f"Vocês atendem DJI Agras {curto} de outros estados?", f"Sim. A Rotor Agro atende {curto} de todo o Brasil. Chame no WhatsApp para combinar como o drone chega até a oficina e volta para você.")
+        return (f"Vocês consertam {nome} comprado em qualquer revenda?", f"Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende {curto} de todo o Brasil.")
+    return (f"Vocês atendem {nome} de outros estados?", f"Sim. A Rotor Agro atende {curto} de todo o Brasil. Chame no WhatsApp para combinar como o drone chega até a oficina e volta para você.")
 
 
 MODPAG = [
@@ -416,10 +421,184 @@ MODPAG = [
          ("Quais baterias servem no T20P?", "A que vem com ele é a BAX601 de 13.000 mAh, com cerca de 6 kg. Segundo o guia da bateria da DJI, o T20P também é compatível com a DB800, de 15.500 mAh, a bateria do T25, e com a DB1560, de 30.000 mAh, a bateria do T50. A DJI avisa que alguns carregadores precisam de atualização de firmware para carregar essas duas."),
          ("Quanto tempo o T20P voa com uma bateria?", "Nos testes da DJI, ao nível do mar, com vento fraco e 25 °C, o T20P paira 14,5 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra."),
      ]},
+    {"id": "xag-p150", "nome": "XAG P150", "curto": "P150", "rota": "/manutencao-xag-p150", "marca": "XAG",
+     "capa": ("diagnostico", "Diagnóstico de drone agrícola no computador da oficina"),
+     "foto": None,
+     "fonte": "https://www.xa.com/en/p150/p150specs", "extra": [("página do P150 no site da XAG", "https://www.xa.com/en/p150")],
+     "lead": "Conserto, revisão e teste de bateria do P150{rev}, com atendimento em todo o Brasil. Drone desse porte parado pesa na safra: a gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
+     "desc": "Conserto, revisão e teste de bateria do XAG P150 para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13970S. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "Motores A55 e hélices", "Ruído, vibração e folga. Hélice de 1.530 mm trincada ou fora de balanço sobrecarrega o motor e o controlador."),
+         ("campo", "Radar 4D e radar de terreno", "Obstáculo não detectado, altura instável sobre a lavoura ou erro de sensor no aplicativo."),
+         ("bico", "Bombas e bicos centrífugos", "As 2 bombas e os 2 bicos rotativos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria B13970S e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador CM13600BH quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço de alumínio, trem de pouso e carenagem danificados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "54 kg com o sistema de pulverização e as baterias. Na pulverização, 114 kg de peso nominal de decolagem e até 125 kg"),
+         ("Motores", "A55, com 55 kg de empuxo máximo e 4.700 W por motor"),
+         ("Hélices", "Dobráveis, de 1.530 mm, em compósito de fibra de carbono"),
+         ("Tanque", "60 litros nominais e até 70 litros, com carga máxima de 70 kg. Para grânulos, 115 litros e 70 kg"),
+         ("Bombas", "2, de impulsor flexível, com até 30 L/min juntas"),
+         ("Bicos", "2 bicos centrífugos rotativos, com faixa de 5 a 10 m"),
+         ("Gota", "De 60 a 500 μm"),
+         ("Radar", "Radar de imagem 4D RD2488, de 1,5 a 100 m, e radar de terreno de 0,5 a 100 m"),
+         ("Bateria", "B13970S, com 20.000 mAh, 48,75 V e 975 Wh"),
+         ("Carga da bateria", "De 30% a 95% em cerca de 11 minutos no carregador CM13600BH ou na estação GC4000+, e em cerca de 9 minutos na GC6000"),
+         ("Velocidade", "Até 18 m/s. Com o desvio de obstáculo ligado, a XAG avisa que acima de 13,8 m/s a chance de falha aumenta"),
+         ("Proteção", "IPX6K"),
+     ],
+     "faq": [
+         ("Qual é a bateria do XAG P150?", "É a bateria de supercarga B13970S, com 20.000 mAh e 975 Wh. A XAG informa 1.500 ciclos para ela. No carregador CM13600BH ou na estação GC4000+, ela vai de 30% a 95% em cerca de 11 minutos."),
+         ("A bateria do P100 serve no P150?", "Encaixa, mas com limite. A XAG avisa que, com a B13960S, que é a bateria do P100, do P100 Pro e do V40, ou com a B13970, o P150 não trabalha com capacidade total, e a carga não pode passar de 60 kg, nem na pulverização nem nos grânulos. Passar disso pode causar falha na bateria e acidente."),
+         ("O radar do P150 não desviou de um obstáculo. O que pode ser?", "Sujeira ou dano no radar, cabo ou conector com falha, ou velocidade alta. A XAG informa que o desvio de obstáculo funciona até 13,8 m/s, que o alcance do radar depende do material, da posição e do formato do obstáculo, e pede para marcar todos os obstáculos antes da operação. No diagnóstico a gente encontra a causa. Veja também o <a href=\"/drone-agricola-com-erro-de-radar\">guia de erro de radar</a>."),
+     ]},
+    {"id": "xag-p100-pro", "nome": "XAG P100 Pro", "curto": "P100 Pro", "rota": "/manutencao-xag-p100-pro", "marca": "XAG",
+     "capa": ("oficina", "Bancada da oficina com um drone agrícola em conserto"),
+     "foto": None,
+     "fonte": "https://www.xa.com/en/p100pro/p100prospecs", "extra": [("página do P100 Pro no site da XAG", "https://www.xa.com/en/p100pro")],
+     "lead": "Bombas, bicos, radar e bateria do P100 Pro{rev}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de qualquer serviço e teste antes de devolver o drone.",
+     "desc": "Conserto, revisão e teste de bateria do XAG P100 Pro para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13960S. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "Motores A50 e hélices de 55 polegadas", "Ruído, vibração e folga. Hélice trincada ou fora de balanço força o motor e o controlador."),
+         ("campo", "Radar 4D e radar de terreno", "Obstáculo não detectado, altura instável sobre a lavoura ou erro de sensor no aplicativo."),
+         ("bico", "Bombas peristálticas e bicos", "As 2 bombas peristálticas, as mangueiras e os 2 bicos rotativos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria B13960S e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador CM13600 quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço, trem de pouso e carenagem trincados ou quebrados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "46 kg com bateria e sem o sistema de pulverização, com carga nominal de 50 kg"),
+         ("Motores", "A50, com 52 kg de empuxo máximo e 4.100 W por motor"),
+         ("Hélices", "55 polegadas de diâmetro e 15 de passo"),
+         ("Tanque", "50 litros para pulverização. Para grânulos, 80 litros e 50 kg, com até 150 kg/min"),
+         ("Bombas", "2 peristálticas, com até 22 L/min juntas"),
+         ("Bicos", "2 bicos rotativos, com faixa de 5 a 10 m"),
+         ("Gota", "De 60 a 400 μm"),
+         ("Radar", "Radar de imagem 4D RD24912, de 1,5 a 80 m, e radar de terreno de 0,5 a 100 m"),
+         ("Bateria", "B13960S, de polímero de lítio, com 20.000 mAh (962 Wh) e 48,1 V"),
+         ("Carga da bateria", "De 30% a 95% em cerca de 11 minutos na estação GC4000+"),
+         ("Carregador", "CM13600, com 3.400 W na rede de 220 a 240 V"),
+         ("Proteção", "IPX6K"),
+     ],
+     "faq": [
+         ("Qual é a bateria do XAG P100 Pro?", "É a bateria de supercarga B13960S, de polímero de lítio, com 20.000 mAh (962 Wh) e 48,1 V. Segundo a XAG, a estação GC4000+ carrega a bateria de 30% a 95% em cerca de 11 minutos."),
+         ("A bateria do P100 Pro é a mesma do P100 e do V40?", "É o mesmo modelo. As fichas da XAG do P100 Pro, do P100 e do V40 listam a bateria B13960S. Antes de passar bateria de um drone para outro, vale testar cada uma: célula desequilibrada derruba o desempenho em qualquer um deles."),
+         ("Qual a diferença do P100 Pro para o P100?", "Pelas fichas da XAG, o P100 Pro leva 50 kg de carga, com bombas de até 22 L/min, hélice de 55 polegadas e radar 4D de até 80 m. O P100 leva 40 litros no tanque, com bombas de até 12 L/min, hélice de 47 polegadas e radar de até 40 m. Os dois usam a bateria B13960S."),
+     ]},
+    {"id": "xag-p100", "nome": "XAG P100", "curto": "P100", "rota": "/manutencao-xag-p100", "marca": "XAG",
+     "capa": ("bicos", "Bicos de um drone agrícola pulverizando sobre a lavoura"),
+     "foto": ("xag-p100", "XAG P100 exposto numa feira agrícola"),
+     "fonte": "https://www.xa.com/en/p100/p100specs",
+     "lead": "Conserto, revisão e teste de bateria do P100{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
+     "desc": "Conserto, revisão e teste de bateria do XAG P100 para todo o Brasil: motores, radar, bombas, bicos e bateria B13960S. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "Motores A45 e hélices de 47 polegadas", "Ruído, vibração e folga. Hélice trincada ou fora de balanço força o motor e o controlador."),
+         ("campo", "Radar dinâmico e radar de terreno", "Obstáculo não detectado, altura instável sobre a lavoura ou erro de sensor no aplicativo."),
+         ("bico", "Bombas peristálticas e bicos", "As 2 bombas peristálticas, as mangueiras e os 2 bicos centrífugos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria B13960S e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador CM12500P quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço, trem de pouso e carenagem trincados ou quebrados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "48 kg com o sistema de pulverização e as baterias, e 88 kg de peso nominal de decolagem pulverizando"),
+         ("Motores", "A45, com estator de 136 × 27 mm, 78 rpm/V, 45 kg de empuxo máximo e 4.000 W por motor"),
+         ("Hélices", "P4718, com 47 polegadas de diâmetro e 18 de passo"),
+         ("Tanque", "40 litros para pulverização. Para grânulos, 60 litros e 40 kg"),
+         ("Bombas", "2 peristálticas, com até 12 L/min juntas"),
+         ("Bicos", "2 bicos centrífugos, com faixa de 5 a 10 m"),
+         ("Gota", "De 60 a 400 μm"),
+         ("Radar", "Radar dinâmico RD24412, de 1,5 a 40 m, e radar de terreno de 0,5 a 100 m"),
+         ("Bateria", "B13960S, de polímero de lítio, com 20.000 mAh (962 Wh) e 48,1 V"),
+         ("Carregador", "CM12500P, de 2,5 kW, ou a estação GC4000+"),
+         ("Voo pairado", "16 minutos sem carga, com 48 kg, e 6 minutos com carga total, com 88 kg, perto do nível do mar"),
+         ("Proteção", "IPX7"),
+     ],
+     "faq": [
+         ("Qual é a bateria do XAG P100?", "É a bateria de supercarga B13960S, de polímero de lítio, com 20.000 mAh (962 Wh) e 48,1 V. A ficha da XAG lista o carregador CM12500P, de 2,5 kW, e a estação GC4000+. A mesma B13960S aparece nas fichas do P100 Pro e do V40."),
+         ("Quanto tempo o P100 voa?", "Nos testes da XAG, perto do nível do mar e com vento abaixo de 3 m/s, o P100 paira 16 minutos sem carga, com 48 kg, e 6 minutos com carga total, com 88 kg de peso de decolagem. Se o seu fica bem abaixo disso em condições parecidas, vale testar as baterias antes de comprar outras."),
+         ("O P100 está pulverizando menos que antes. O que pode ser?", "Mangueira da bomba peristáltica gasta, filtro ou bico entupido, ou vazamento. A XAG informa vazão máxima de 12 L/min com as 2 bombas. Se o seu fica bem abaixo disso, o diagnóstico mede as bombas e os bicos. Veja também o <a href=\"/drone-agricola-pulverizando-pouco\">guia de drone pulverizando pouco</a>."),
+     ]},
+    {"id": "xag-p60", "nome": "XAG P60", "curto": "P60", "rota": "/manutencao-xag-p60", "marca": "XAG",
+     "capa": ("bateria", "Bateria de drone agrícola sendo testada com multímetro"),
+     "foto": None,
+     "fonte": "https://www.xa.com/en/p60/p60specs", "extra": [("página do P60 no site da XAG", "https://www.xa.com/en/p60")],
+     "lead": "Conserto, revisão e teste de bateria do P60{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
+     "desc": "Conserto, revisão e teste de bateria do XAG P60 para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13970S. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "Motores A30 e hélices", "Ruído, vibração e folga. Hélice trincada ou fora de balanço força o motor e o controlador."),
+         ("campo", "Radar 4D e radar de terreno", "Obstáculo não detectado, altura instável sobre a lavoura ou erro de sensor no aplicativo."),
+         ("bico", "Bombas e bicos rotativos", "As 2 bombas e os 2 bicos rotativos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria B13970S e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador CM13600BH quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço de alumínio, trem de pouso e carenagem danificados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "37,5 kg com o sistema de pulverização e as baterias, e 67,5 kg de peso nominal de decolagem pulverizando"),
+         ("Motores", "A30, com 30 kg de empuxo máximo e 2.200 W por motor"),
+         ("Hélices", "1.232 mm, em compósito de fibra de carbono"),
+         ("Tanque", "30 litros e 30 kg para pulverização. Para grânulos, 45 litros e 25 kg, com até 190 kg/min"),
+         ("Bombas", "2, com até 30 L/min juntas"),
+         ("Bicos", "2 bicos rotativos"),
+         ("Gota", "De 60 a 500 μm"),
+         ("Radar", "Radar de imagem 4D RD2488, de 1,5 a 100 m, e radar de terreno de 0,5 a 100 m"),
+         ("Bateria", "B13970S, com 20.000 mAh, 48,75 V e 975 Wh"),
+         ("Carga da bateria", "De 30% a 95% em cerca de 11 minutos no carregador CM13600BH ou na estação GC4000+"),
+         ("Velocidade", "Até 13,8 m/s"),
+         ("Proteção", "IPX6K"),
+     ],
+     "faq": [
+         ("Qual é a bateria do XAG P60?", "É a mesma do P150: a bateria de supercarga B13970S, com 20.000 mAh e 975 Wh. A XAG informa 1.500 ciclos para ela. No carregador CM13600BH ou na estação GC4000+, ela vai de 30% a 95% em cerca de 11 minutos."),
+         ("A bateria do P100 serve no P60?", "A XAG avisa que, com a B13960S, que é a bateria do P100, do P100 Pro e do V40, ou com a B13970, o P60 não trabalha com capacidade total. Para usar o drone com a carga cheia, a bateria indicada é a B13970S."),
+         ("Qual a diferença do P60 para o P150?", "Pelas fichas da XAG, o P60 leva 30 kg no tanque de pulverização e o P150 leva até 70 kg. Os dois usam a bateria B13970S, 2 bombas de até 30 L/min juntas e o radar 4D RD2488, de 1,5 a 100 m."),
+     ]},
+    {"id": "xag-v40", "nome": "XAG V40", "curto": "V40", "rota": "/manutencao-xag-v40", "marca": "XAG",
+     "capa": ("helice", "Técnico trocando a hélice de um drone agrícola"),
+     "foto": None,
+     "fonte": "https://www.xa.com/en/v40/v40specs", "extra": [("página do V40 no site da XAG", "https://www.xa.com/en/v40")],
+     "lead": "Conserto, revisão e teste de bateria do V40{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
+     "desc": "Conserto, revisão e teste de bateria do XAG V40 para todo o Brasil: rotores, radar, bombas, bicos e bateria B13960S. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "Os 2 rotores basculantes", "O V40 voa com 2 rotores que inclinam: motor, hélice e o mecanismo de inclinação precisam estar sem folga e sem vibração."),
+         ("campo", "Radar dinâmico e radar de terreno", "Obstáculo não detectado, altura instável sobre a lavoura ou erro de sensor no aplicativo."),
+         ("bico", "Bombas peristálticas e bicos", "As 2 bombas peristálticas, as mangueiras e os 2 bicos centrífugos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria B13960S e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador CM12500P quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço, trem de pouso e carenagem trincados ou quebrados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "29,8 kg com bateria e tanque vazio, 45,8 kg de peso nominal de decolagem e até 48 kg"),
+         ("Rotores", "2, basculantes, com motores A45 de 45 kg de empuxo máximo e 4.000 W cada"),
+         ("Hélices", "P4718, com 47 polegadas de diâmetro e 18 de passo"),
+         ("Tanque", "16 litros para pulverização e 25 litros para dispersão de grânulos"),
+         ("Bombas", "2 peristálticas, com até 10 L/min juntas"),
+         ("Bicos", "2 bicos centrífugos, com faixa de 5 a 10 m"),
+         ("Gota", "De 60 a 400 μm"),
+         ("Radar", "Radar dinâmico RD2436, de 1,5 a 40 m, e radar de terreno de 0,5 a 100 m"),
+         ("Bateria", "B13960S, de polímero de lítio, com 20 Ah (962 Wh)"),
+         ("Carregador", "CM12500P, de 2,5 kW, ou a estação GC4000+"),
+         ("Voo pairado", "12 minutos sem carga, com 29,8 kg, e 6,8 minutos com carga total, com 45,8 kg, perto do nível do mar"),
+         ("Velocidade", "Até 8 m/s em operação"),
+         ("Proteção", "IP67"),
+     ],
+     "faq": [
+         ("Qual é a bateria do XAG V40?", "É a bateria de supercarga B13960S, de polímero de lítio, com 20 Ah (962 Wh). É o mesmo modelo que as fichas da XAG listam para o P100 e o P100 Pro."),
+         ("Quanto tempo o V40 voa com uma bateria?", "Nos testes da XAG, perto do nível do mar e com vento abaixo de 3 m/s, o V40 paira 12 minutos sem carga e 6,8 minutos com carga total, com 45,8 kg de peso de decolagem. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar outra."),
+         ("O V40 está vibrando ou fazendo barulho. O que pode ser?", "Hélice trincada ou fora de balanço, folga no motor ou no mecanismo que inclina o rotor, ou parafuso solto. Com só 2 rotores, cada um sustenta metade do drone, então vale parar e conferir logo. Veja também o <a href=\"/motor-de-drone-agricola-com-barulho\">guia de motor com barulho</a>."),
+     ]}
 ]
 PDF_BATERIA = "https://dl.djicdn.com/downloads/t50_t25/20250109/DB1560_DB800_Intelligent_Flight_Battery_User_Guide_v1.0_16lans.pdf"
 PDF_MANUAL = "https://dl.djicdn.com/downloads/t50_t25/20250109/T50_T25_User_Manual_v1.0_PT-BR.pdf"
-FICHAS = {m["rota"]: (m["nome"], m["fonte"] + (" e " + PDF_BATERIA if m.get("bat") else ""), m["ficha"]) for m in MODPAG}
+def fontes_modelo(m):
+    marca = m.get("marca", "DJI")
+    fontes = [(f'ficha técnica do {m["nome"]} no site da {marca}', m["fonte"]), *m.get("extra", [])]
+    if m.get("bat"):
+        fontes.append(("guia da bateria DB1560 e DB800", PDF_BATERIA))
+    return fontes
+
+
+FICHAS = {m["rota"]: (m["nome"], " e ".join(u for _, u in fontes_modelo(m)), m["ficha"]) for m in MODPAG}
 
 
 def mods_html():
@@ -436,14 +615,13 @@ def pag_modelo(m):
     foto_ = ""
     if m["foto"]:
         foto_ = f'<div class="ficha__foto"><img src="/assets/img/drones/{m["foto"][0]}.webp" width="720" height="540" alt="{m["foto"][1]}" loading="lazy" decoding="async"></div>'
-    fonte = f'<a href="{m["fonte"]}" target="_blank" rel="noopener">ficha técnica do {nome} no site da DJI</a>'
-    fonte = (f'Fontes: {fonte} e <a href="{PDF_BATERIA}" target="_blank" rel="noopener">guia da bateria DB1560 e DB800</a>, consultados em dezembro de 2026.'
-             if m.get("bat") else f"Fonte: {fonte}, consultada em dezembro de 2026.")
+    links = [f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t, u in fontes_modelo(m)]
+    fonte = f"Fontes: {junta(links)}, consultados em dezembro de 2026." if len(links) > 1 else f"Fonte: {links[0]}, consultada em dezembro de 2026."
     corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("Ficha técnica", "do " + c)}
-<p class="sub sub--centro">Os números oficiais da DJI que mais aparecem no conserto e no teste de bateria.</p>
+<p class="sub sub--centro">Os números oficiais da {m.get("marca", "DJI")} que mais aparecem no conserto e no teste de bateria.</p>
 <div class="ficha{"" if foto_ else " ficha--so"}">{foto_}<div><dl>{linhas}</dl>
 <p class="ficha__fonte">{fonte}</p></div></div></div></section>'''
-    faq = [faq_revenda(c), *m["faq"], *(P[q] for q in ("O orçamento sai", "Quanto tempo"))]
+    faq = [faq_revenda(m), *m["faq"], *(P[q] for q in ("O orçamento sai", "Quanto tempo"))]
     corpo += revisao() + perguntas_html(faq) + chamada(f"Seu {c}", "está parado?", "Mande o que está acontecendo. Uma foto do erro no aplicativo ou um vídeo já ajudam no diagnóstico.", ctx + "-final")
     lds = (ld(servico_ld(f"Manutenção do {nome}", m["rota"], m["desc"])) + ld(faq_ld(faq))
            + ld(migalhas_ld([("Início", "/"), ("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas"), (nome, m["rota"])])))

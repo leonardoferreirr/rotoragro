@@ -26,7 +26,7 @@ INDEXNOW = "5b0edd1a7994bc06aaa584adadb177d2"  # chave do IndexNow (Bing e outro
 # [A CONFIRMAR] com o cliente: cada uma dessas afirmações aparece no site
 ATENDE_QUALQUER_REVENDA = True
 MODELOS = ["DJI Agras T10", "DJI Agras T16", "DJI Agras T20", "DJI Agras T20P", "DJI Agras T25", "DJI Agras T30",
-           "DJI Agras T40", "DJI Agras T50", "DJI Agras T100", "XAG P100", "XAG V40"]
+           "DJI Agras T40", "DJI Agras T50", "DJI Agras T100", "XAG P150", "XAG P100 Pro", "XAG P100", "XAG P60", "XAG V40"]
 
 VE, VM, LI, AM, BE, BR = "#0F3226", "#1F7A4D", "#B9DE4F", "#F5E58A", "#F0EADB", "#FFFFFF"
 CSS = RAIZ / "_src/site.css"
@@ -183,10 +183,11 @@ def rodape():
     regiao = (f"Oficina em {CIDADE}, com atendimento em {ABRANGENCIA}." if CIDADE else f"Atendimento em {ABRANGENCIA}, para produtores, prestadores de serviço de pulverização e cooperativas.")
     return f'''<footer class="rodape"><div class="wrap">
 <div class="rodape__grade">
-<div><img class="rodape__logo" src="/assets/img/logo-horizontal-sobre-escuro.svg" width="240" height="25" alt="Rotor Agro" loading="lazy"><p>A Rotor Agro é uma oficina de assistência técnica para drones agrícolas e baterias. {regiao}</p></div>
-<div><p class="rodape__tit">Serviços</p><ul><li><a href="/manutencao-de-drones-agricolas">Manutenção de drones agrícolas</a></li><li><a href="/conserto-de-bateria-de-drone">Teste e conserto de bateria</a></li><li><a href="/#revisao">Revisão antes da safra</a></li>{"".join(f'<li><a href="{m["rota"]}">Manutenção do {m["nome"]}</a></li>' for m in MODPAG)}<li><a href="/#perguntas">Perguntas frequentes</a></li></ul></div>
+<div><img class="rodape__logo" src="/assets/img/logo-horizontal-sobre-escuro.svg" width="240" height="25" alt="Rotor Agro" loading="lazy"><p>A Rotor Agro é uma oficina de assistência técnica para drones agrícolas e baterias. {regiao}</p>
+<p class="rodape__tit rodape__tit--contato">Contato</p><ul><li><a href="{zap_link("rodape")}">WhatsApp{" " + TEL_VER if TEL_VER else ""}</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @rotoragro</a></li></ul></div>
+<div><p class="rodape__tit">Serviços</p><ul><li><a href="/manutencao-de-drones-agricolas">Manutenção de drones agrícolas</a></li><li><a href="/conserto-de-bateria-de-drone">Teste e conserto de bateria</a></li><li><a href="/#revisao">Revisão antes da safra</a></li><li><a href="/#perguntas">Perguntas frequentes</a></li></ul></div>
+<div><p class="rodape__tit">Manutenção por modelo</p><ul>{"".join(f'<li><a href="{m["rota"]}">{m["nome"]}</a></li>' for m in MODPAG)}</ul></div>
 <div><p class="rodape__tit">Guias</p><ul><li><a href="/guias">Todos os guias</a></li>{"".join(f'<li><a href="{g["rota"]}">{g["curto"]}</a></li>' for g in GUIAS)}</ul></div>
-<div><p class="rodape__tit">Contato</p><ul><li><a href="{zap_link("rodape")}">WhatsApp{" " + TEL_VER if TEL_VER else ""}</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @rotoragro</a></li></ul></div>
 </div>
 <div class="rodape__base"><span>© {date.today().year} Rotor Agro</span>{sequencia(8, "seq seq--rodape", False)}</div>
 <p class="creditos">{creditos()}</p>

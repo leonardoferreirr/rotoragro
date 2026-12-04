@@ -2,7 +2,7 @@
 
 > A Rotor Agro (rotoragro.com.br, Instagram @rotoragro) é uma oficina de assistência técnica e manutenção de drones agrícolas de pulverização e de baterias de drone. Faz diagnóstico, conserto, teste de bateria, calibração da pulverização e revisão antes da safra, com orçamento antes do serviço e contato pelo WhatsApp.
 
-- Drones atendidos: DJI Agras T10, DJI Agras T16, DJI Agras T20, DJI Agras T20P, DJI Agras T25, DJI Agras T30, DJI Agras T40, DJI Agras T50, DJI Agras T100, XAG P100, XAG V40. Atende drones de qualquer revenda.
+- Drones atendidos: DJI Agras T10, DJI Agras T16, DJI Agras T20, DJI Agras T20P, DJI Agras T25, DJI Agras T30, DJI Agras T40, DJI Agras T50, DJI Agras T100, XAG P150, XAG P100 Pro, XAG P100, XAG P60, XAG V40. Atende drones de qualquer revenda.
 - Serviços: motores, controladores, placas, GPS, radar, braços, hélices, sistema de pulverização (bicos, bomba, mangueiras, medidor de vazão), teste e avaliação de baterias e carregadores.
 - Como funciona: contato pelo WhatsApp, diagnóstico, orçamento aprovado pelo cliente, conserto, teste e entrega do drone pronto para o campo.
 - Para quem: produtores rurais, prestadores de serviço de pulverização com drone e cooperativas.
@@ -20,6 +20,11 @@
 - [Manutenção e conserto do DJI Agras T30](https://www.rotoragro.com.br/manutencao-dji-agras-t30): Conserto, revisão e teste de bateria do DJI Agras T30 para todo o Brasil: motores, radar, bomba, bicos e bateria BAX501. Orçamento antes do serviço.
 - [Manutenção e conserto do DJI Agras T25](https://www.rotoragro.com.br/manutencao-dji-agras-t25): Conserto, revisão e teste de bateria do DJI Agras T25 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB800. Orçamento antes do serviço.
 - [Manutenção e conserto do DJI Agras T20P](https://www.rotoragro.com.br/manutencao-dji-agras-t20p): Conserto, revisão e teste de bateria do DJI Agras T20P em todo o Brasil: motores, radares, bombas, aspersores e bateria BAX601. Orçamento antes do serviço.
+- [Manutenção e conserto do XAG P150](https://www.rotoragro.com.br/manutencao-xag-p150): Conserto, revisão e teste de bateria do XAG P150 para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13970S. Orçamento antes do serviço.
+- [Manutenção e conserto do XAG P100 Pro](https://www.rotoragro.com.br/manutencao-xag-p100-pro): Conserto, revisão e teste de bateria do XAG P100 Pro para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13960S. Orçamento antes do serviço.
+- [Manutenção e conserto do XAG P100](https://www.rotoragro.com.br/manutencao-xag-p100): Conserto, revisão e teste de bateria do XAG P100 para todo o Brasil: motores, radar, bombas, bicos e bateria B13960S. Orçamento antes do serviço.
+- [Manutenção e conserto do XAG P60](https://www.rotoragro.com.br/manutencao-xag-p60): Conserto, revisão e teste de bateria do XAG P60 para todo o Brasil: motores, radar 4D, bombas, bicos e bateria B13970S. Orçamento antes do serviço.
+- [Manutenção e conserto do XAG V40](https://www.rotoragro.com.br/manutencao-xag-v40): Conserto, revisão e teste de bateria do XAG V40 para todo o Brasil: rotores, radar, bombas, bicos e bateria B13960S. Orçamento antes do serviço.
 - [Guias de problemas em drones agrícolas](https://www.rotoragro.com.br/guias): Guias para problemas comuns em drones agrícolas: bateria estufada, erro de radar, vazão baixa, queda e motor com barulho, com o que a DJI orienta.
 - [Bateria de drone estufada: o que fazer](https://www.rotoragro.com.br/bateria-de-drone-estufada): Bateria de drone agrícola estufada sai de uso na hora. Veja o que fazer agora, o que a DJI orienta e como guardar as outras baterias com segurança.
 - [Drone agrícola com erro de radar: causas e o que fazer](https://www.rotoragro.com.br/drone-agricola-com-erro-de-radar): Drone agrícola com erro de radar ou de visão: o que conferir no campo, o que a DJI orienta para limpar o radar e quando o problema é caso de oficina.
