@@ -105,6 +105,87 @@ Sim. Testamos a saúde da bateria, o equilíbrio entre as células e o históric
 **O orçamento sai antes do conserto?**
 Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
 
+## Manutenção e conserto do DJI Agras T50
+
+https://www.rotoragro.com.br/manutencao-dji-agras-t50
+
+Conserto, revisão e teste de bateria do DJI Agras T50 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB1560. Orçamento antes do serviço.
+
+### Ficha técnica do DJI Agras T50 (fonte: https://ag.dji.com/pt-br/t50/specs)
+
+- Peso: 39,9 kg sem bateria e 52 kg com bateria
+- Motores: 8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor
+- Hélices: 8, de 54 polegadas, em fibra de carbono com nylon
+- Tanque: 40 litros para pulverização e 75 litros para dispersão de grânulos
+- Bombas: 2, de acionamento magnético: até 16 L/min com 2 aspersores e 24 L/min com 4
+- Aspersores: 2 centrífugos LX8060SZ, com kit opcional de 4
+- Gota: De 50 a 500 μm
+- Radar e visão: Radar de matriz de fase dianteiro e traseiro e visão binocular de 0,5 a 29 m
+- Bateria: DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg
+- Carregador: C10000, que carrega uma DB1560 em 9 a 12 minutos
+- Controle: RM700B, com tela de 7,02 polegadas
+
+### Perguntas frequentes
+
+**Vocês consertam DJI Agras T50 comprado em qualquer revenda?**
+Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T50 de todo o Brasil.
+
+**Qual é a bateria do DJI Agras T50?**
+É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos.
+
+**O T50 está com erro de radar ou de visão. O que pode ser?**
+Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar.
+
+**Quantas cargas a bateria do T50 aguenta?**
+Depende do uso, da temperatura e de como ela é carregada e guardada. Por isso o teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra.
+
+**O orçamento sai antes do conserto?**
+Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
+
+**Quanto tempo demora?**
+Depende do defeito e da peça. O prazo é informado junto com o orçamento, antes de você aprovar o serviço.
+
+## Manutenção e conserto do DJI Agras T40
+
+https://www.rotoragro.com.br/manutencao-dji-agras-t40
+
+Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motores, radares, bombas, aspersores e bateria do T40. Orçamento antes do serviço.
+
+### Ficha técnica do DJI Agras T40 (fonte: https://www.dji.com/br/t40/specs)
+
+- Peso: 38 kg sem bateria e 50 kg com bateria
+- Motores: 8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor
+- Hélices: 8, de 54 polegadas
+- Tanque: 40 litros para pulverização e 70 litros para dispersão de grânulos
+- Bombas: 2, de acionamento magnético, até 6 L/min cada uma
+- Aspersores: 2 centrífugos LX8060SZ; não aceita o kit de 4
+- Gota: De 50 a 300 μm
+- Radar e visão: Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular de 0,4 a 25 m
+- Bateria: Bateria de voo inteligente do T40 (BAX601), com 30.000 mAh, 52,22 V e cerca de 12 kg
+- Carga da bateria: De 9 a 12 minutos no gerador D12000iE
+- Voo pairado: 18 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar
+- Controle: Controle inteligente com tela de 7,02 polegadas, o mesmo do T20P
+
+### Perguntas frequentes
+
+**Vocês consertam DJI Agras T40 comprado em qualquer revenda?**
+Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende T40 de todo o Brasil.
+
+**Qual é a bateria do DJI Agras T40?**
+É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos.
+
+**O T40 aceita o kit de quatro aspersores do T50?**
+Não. A DJI informa que o T40 não suporta o kit opcional de bico centrífugo e não é compatível com o sistema de pulverização do T50. Peça de pulverização precisa ser a do modelo certo.
+
+**O T40 está voando menos tempo que antes. É a bateria?**
+Pode ser. Nos testes da DJI, ao nível do mar, o T40 paira 18 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar uma nova. Se ela estiver boa, o diagnóstico olha motores e hélices.
+
+**O orçamento sai antes do conserto?**
+Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
+
+**Quanto tempo demora?**
+Depende do defeito e da peça. O prazo é informado junto com o orçamento, antes de você aprovar o serviço.
+
 ## Contato
 
 - WhatsApp: (34) 99807-5555

@@ -127,7 +127,7 @@ def modelos():
 <figcaption><b>{e(d['nome'].split(' ', 1)[1] if d['nome'].startswith('DJI') else d['nome'].split(' ', 1)[1])}</b><span>{'DJI' if d['nome'].startswith('DJI') else 'XAG'}</span></figcaption></figure>''' for d in DRONES if d["slug"] != "agras-t50-voo")
     outros = [m for m in MODELOS if not any(m.endswith(d["nome"].split(" ", 1)[1]) for d in DRONES)]
     return f'''<section class="secao" id="modelos"><div class="wrap">{tit("Drones que", "a gente atende")}
-<p class="sub sub--centro">Drones de pulverização da DJI e da XAG{", " + REVENDA if REVENDA else ""}, com as baterias e os carregadores de cada modelo. Também atendemos {", ".join(outros[:-1])} e {outros[-1]}.</p></div>
+<p class="sub sub--centro">Drones de pulverização da DJI e da XAG{", " + REVENDA if REVENDA else ""}, com as baterias e os carregadores de cada modelo. Também atendemos {", ".join(outros[:-1])} e {outros[-1]}.</p>{mods_html()}</div>
 <div class="vitrine" aria-label="Fotos de alguns drones atendidos"><div class="vitrine__trilho"><div class="vitrine__grupo">{cards}</div><div class="vitrine__grupo" aria-hidden="true">{cards}</div></div></div></section>'''
 
 
@@ -141,9 +141,10 @@ def home():
 
 
 # ------------------------------------------------------------------ páginas de serviço
-def cabeca(forte, leve, lead, contexto, migalha, imagem, alt):
+def cabeca(forte, leve, lead, contexto, migalha, imagem, alt, meio=None):
+    degrau = f'<a href="{meio[1]}">{meio[0]}</a><span aria-hidden="true">/</span>' if meio else ""
     return f'''<section class="cabeca"><div class="cabeca__foto">{foto(imagem, alt, "(max-width:900px) 100vw, 50vw", (900, 1600), "largo", lazy=False, w=1600, h=1000)}</div><div class="cabeca__veu"></div>
-<div class="wrap cabeca__in"><nav class="migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span>{migalha}</span></nav>
+<div class="wrap cabeca__in"><nav class="migalha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span>{degrau}<span>{migalha}</span></nav>
 {tit(forte, leve, "h1", "h1")}<p class="lead">{lead}</p>
 <div class="ctas">{btn("Chamar no WhatsApp", zap_link(contexto), "lima", "zap")}</div></div></section>'''
 
@@ -172,6 +173,7 @@ FAQ_DRONE = [
 def pag_drone():
     corpo = cabeca("Manutenção de", "drones agrícolas", f"Conserto de drones de pulverização DJI Agras e XAG{', ' + REVENDA if REVENDA else ''}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de mexer e teste antes de devolver.", "pagina-drone", "Manutenção de drones agrícolas", "oficina", "Bancada da oficina com um drone agrícola em conserto")
     corpo += f'''<section class="secao"><div class="wrap">{tit("Os defeitos que mais", "chegam na oficina")}{lista_blocos(DEFEITOS_DRONE)}</div></section>'''
+    corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("Manutenção", "por modelo")}<p class="sub sub--centro">Cada drone tem as suas peças, a sua bateria e os seus erros. Veja o que a gente revisa em cada modelo.</p>{mods_html()}</div></section>'''
     corpo += como() + revisao() + perguntas_html(FAQ_DRONE) + chamada("Seu drone", "está parado?", "Mande o modelo e o que está acontecendo. Um vídeo do erro já ajuda no diagnóstico.", "pagina-drone-final")
     desc = "Conserto e manutenção de drones de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Orçamento antes do serviço."
     lds = ld(servico_ld("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas", desc)) + ld(faq_ld(FAQ_DRONE)) + ld(migalhas_ld([("Início", "/"), ("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas")]))
@@ -201,3 +203,107 @@ def pag_bateria():
     desc = "Teste e conserto de bateria de drone agrícola DJI Agras e XAG para todo o Brasil: saúde, equilíbrio das células, ciclos, carregador e bateria com erro."
     lds = ld(servico_ld("Teste e conserto de bateria de drone agrícola", "/conserto-de-bateria-de-drone", desc)) + ld(faq_ld(FAQ_BATERIA)) + ld(migalhas_ld([("Início", "/"), ("Bateria de drone", "/conserto-de-bateria-de-drone")]))
     return pagina("Teste e conserto de bateria de drone agrícola | Rotor Agro", desc, corpo, "/conserto-de-bateria-de-drone", lds)
+
+
+# ------------------------------------------------------------------ páginas por modelo
+# Números da ficha técnica oficial da DJI (ag.dji.com/pt-br/<modelo>/specs), conferidos em 04/12/2026.
+# Nada aqui vem de revendedor: ciclos de bateria e compatibilidade entre baterias de modelos diferentes ficam de fora até a DJI publicar.
+def faq_revenda(curto):
+    if ATENDE_QUALQUER_REVENDA:
+        return (f"Vocês consertam DJI Agras {curto} comprado em qualquer revenda?", f"Sim. O que importa é o modelo, não onde o drone foi comprado. A Rotor Agro atende {curto} de todo o Brasil.")
+    return (f"Vocês atendem DJI Agras {curto} de outros estados?", f"Sim. A Rotor Agro atende {curto} de todo o Brasil. Chame no WhatsApp para combinar como o drone chega até a oficina e volta para você.")
+
+
+MODPAG = [
+    {"id": "t50", "nome": "DJI Agras T50", "curto": "T50", "rota": "/manutencao-dji-agras-t50",
+     "capa": ("oficina", "Bancada da oficina com um drone agrícola em conserto"),
+     "foto": ("agras-t50", "DJI Agras T50 pousado no chão"),
+     "fonte": "https://ag.dji.com/pt-br/t50/specs",
+     "lead": "Conserto, revisão e teste de bateria do T50{rev}, com atendimento em todo o Brasil. A gente encontra o defeito, passa o orçamento antes de mexer e devolve o drone testado.",
+     "desc": "Conserto, revisão e teste de bateria do DJI Agras T50 para todo o Brasil: motores, radar, bombas, aspersores e bateria DB1560. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "8 motores e 8 hélices", "Ruído, vibração e folga nos rotores. Hélice trincada ou fora de balanço força o motor e o controlador."),
+         ("campo", "Radar e visão binocular", "Radar dianteiro, radar traseiro e câmeras: erro de sensor, falha no acompanhamento de terreno ou no desvio de obstáculo."),
+         ("bico", "Bombas e aspersores", "As 2 bombas de acionamento magnético e os aspersores centrífugos: vazão baixa, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria DB1560 e carregador", "Saúde, equilíbrio das células, carcaça e conector da bateria, e o carregador C10000 quando ele vem junto."),
+         ("placa", "Placas, cabos e conectores", "Falha de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço, trem de pouso e carenagem trincados ou quebrados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "39,9 kg sem bateria e 52 kg com bateria"),
+         ("Motores", "8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor"),
+         ("Hélices", "8, de 54 polegadas, em fibra de carbono com nylon"),
+         ("Tanque", "40 litros para pulverização e 75 litros para dispersão de grânulos"),
+         ("Bombas", "2, de acionamento magnético: até 16 L/min com 2 aspersores e 24 L/min com 4"),
+         ("Aspersores", "2 centrífugos LX8060SZ, com kit opcional de 4"),
+         ("Gota", "De 50 a 500 μm"),
+         ("Radar e visão", "Radar de matriz de fase dianteiro e traseiro e visão binocular de 0,5 a 29 m"),
+         ("Bateria", "DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg"),
+         ("Carregador", "C10000, que carrega uma DB1560 em 9 a 12 minutos"),
+         ("Controle", "RM700B, com tela de 7,02 polegadas"),
+     ],
+     "faq": [
+         ("Qual é a bateria do DJI Agras T50?", "É a bateria de voo inteligente DB1560, com 30.000 mAh, 52,22 V e cerca de 12,1 kg. Segundo a DJI, o carregador C10000 carrega uma DB1560 por completo em 9 a 12 minutos."),
+         ("O T50 está com erro de radar ou de visão. O que pode ser?", "Sujeira ou dano no sensor, cabo ou conector com falha, ou problema de calibração. A DJI lembra que a visão binocular precisa estar limpa e sem obstrução para funcionar. No diagnóstico a gente encontra a causa e passa o orçamento antes de consertar."),
+         ("Quantas cargas a bateria do T50 aguenta?", "Depende do uso, da temperatura e de como ela é carregada e guardada. Por isso o teste mede quanto da capacidade original ainda resta e se as células estão equilibradas, que é o que mostra se ela aguenta mais uma safra."),
+     ]},
+    {"id": "t40", "nome": "DJI Agras T40", "curto": "T40", "rota": "/manutencao-dji-agras-t40",
+     "capa": ("helice", "Técnico trocando a hélice de um drone agrícola"),
+     "foto": None,
+     "fonte": "https://www.dji.com/br/t40/specs",
+     "lead": "Motores, radares, pulverização e bateria do T40{rev}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de qualquer serviço e teste antes de devolver.",
+     "desc": "Conserto, revisão e teste de bateria do DJI Agras T40 para todo o Brasil: motores, radares, bombas, aspersores e bateria do T40. Orçamento antes do serviço.",
+     "revisa": [
+         ("motor", "8 motores e 8 hélices", "Barulho, vibração e folga. Hélice de 54 polegadas trincada ou desbalanceada sobrecarrega o motor."),
+         ("campo", "Radares e visão binocular", "Radar omnidirecional na frente e radar traseiro e inferior: erro de sensor, terreno mal acompanhado ou obstáculo não detectado."),
+         ("bico", "Bombas e aspersores", "As 2 bombas de acionamento magnético e os 2 aspersores centrífugos: vazão fraca, gota irregular, vazamento e calibração."),
+         ("bateria", "Bateria do T40", "Saúde, equilíbrio das células, carcaça e conector. Bateria que perdeu capacidade encurta cada voo."),
+         ("placa", "Placas, cabos e conectores", "Erro de comunicação depois de chuva, poeira, calda ou queda."),
+         ("helice", "Braços e estrutura", "Braço, trem de pouso e carenagem danificados em queda ou no transporte."),
+     ],
+     "ficha": [
+         ("Peso", "38 kg sem bateria e 50 kg com bateria"),
+         ("Motores", "8, com estator de 100 × 33 mm, 48 rpm/V e 4.000 W por rotor"),
+         ("Hélices", "8, de 54 polegadas"),
+         ("Tanque", "40 litros para pulverização e 70 litros para dispersão de grânulos"),
+         ("Bombas", "2, de acionamento magnético, até 6 L/min cada uma"),
+         ("Aspersores", "2 centrífugos LX8060SZ; não aceita o kit de 4"),
+         ("Gota", "De 50 a 300 μm"),
+         ("Radar e visão", "Radar omnidirecional RD2484R, radar traseiro e inferior RD2484B e visão binocular de 0,4 a 25 m"),
+         ("Bateria", "Bateria de voo inteligente do T40 (BAX601), com 30.000 mAh, 52,22 V e cerca de 12 kg"),
+         ("Carga da bateria", "De 9 a 12 minutos no gerador D12000iE"),
+         ("Voo pairado", "18 minutos sem carga e 7 minutos pulverizando com carga total, em teste da DJI ao nível do mar"),
+         ("Controle", "Controle inteligente com tela de 7,02 polegadas, o mesmo do T20P"),
+     ],
+     "faq": [
+         ("Qual é a bateria do DJI Agras T40?", "É a bateria de voo inteligente do T40, modelo BAX601, com 30.000 mAh, 52,22 V e cerca de 12 kg. Segundo a DJI, no gerador D12000iE ela carrega por completo em 9 a 12 minutos."),
+         ("O T40 aceita o kit de quatro aspersores do T50?", "Não. A DJI informa que o T40 não suporta o kit opcional de bico centrífugo e não é compatível com o sistema de pulverização do T50. Peça de pulverização precisa ser a do modelo certo."),
+         ("O T40 está voando menos tempo que antes. É a bateria?", "Pode ser. Nos testes da DJI, ao nível do mar, o T40 paira 18 minutos sem carga e 7 minutos pulverizando com carga total. Se o seu fica bem abaixo disso em condições parecidas, vale testar a bateria antes de comprar uma nova. Se ela estiver boa, o diagnóstico olha motores e hélices."),
+     ]},
+]
+FICHAS = {m["rota"]: (m["nome"], m["fonte"], m["ficha"]) for m in MODPAG}
+
+
+def mods_html():
+    return '<nav class="mods" aria-label="Páginas por modelo">' + "".join(f'<a class="mod" href="{m["rota"]}"><span>{m["nome"]}</span>{SETA}</a>' for m in MODPAG) + "</nav>"
+
+
+def pag_modelo(m):
+    c, nome = m["curto"], m["nome"]
+    ctx = "modelo-" + m["id"]
+    corpo = cabeca("Manutenção do", nome, m["lead"].format(rev=", " + REVENDA if REVENDA else ""), ctx, nome, m["capa"][0], m["capa"][1],
+                   meio=("Drones", "/manutencao-de-drones-agricolas"))
+    corpo += f'''<section class="secao"><div class="wrap">{tit("O que a gente revisa", "no " + c)}{lista_blocos(m["revisa"])}</div></section>'''
+    linhas = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in m["ficha"])
+    foto_ = ""
+    if m["foto"]:
+        foto_ = f'<div class="ficha__foto"><img src="/assets/img/drones/{m["foto"][0]}.webp" width="720" height="540" alt="{m["foto"][1]}" loading="lazy" decoding="async"></div>'
+    corpo += f'''<section class="secao secao--branca"><div class="wrap">{tit("Ficha técnica", "do " + c)}
+<p class="sub sub--centro">Os números oficiais da DJI que mais aparecem no conserto e no teste de bateria.</p>
+<div class="ficha{"" if foto_ else " ficha--so"}">{foto_}<div><dl>{linhas}</dl>
+<p class="ficha__fonte">Fonte: <a href="{m["fonte"]}" target="_blank" rel="noopener">ficha técnica do {nome} no site da DJI</a>, consultada em dezembro de 2026.</p></div></div></div></section>'''
+    faq = [faq_revenda(c), *m["faq"], *(P[q] for q in ("O orçamento sai", "Quanto tempo"))]
+    corpo += revisao() + perguntas_html(faq) + chamada(f"Seu {c}", "está parado?", "Mande o que está acontecendo. Uma foto do erro no aplicativo ou um vídeo já ajudam no diagnóstico.", ctx + "-final")
+    lds = (ld(servico_ld(f"Manutenção do {nome}", m["rota"], m["desc"])) + ld(faq_ld(faq))
+           + ld(migalhas_ld([("Início", "/"), ("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas"), (nome, m["rota"])])))
+    return pagina(f"Manutenção e conserto do {nome} | Rotor Agro", m["desc"], corpo, m["rota"], lds)

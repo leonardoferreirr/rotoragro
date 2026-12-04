@@ -211,6 +211,23 @@ html:not(.js) .b3d__tela,.sem3d .b3d__tela{display:none}
 .bloco h3{font-family:var(--tit);font-size:20px;line-height:1.2;margin-top:22px}
 .bloco p{font-size:16px;margin-top:10px;opacity:.85}
 
+/* páginas por modelo: links e ficha técnica */
+.mods{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.mod{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--br);color:var(--ve);text-decoration:none;font-family:var(--tit);font-size:19px;transition:transform .2s,background-color .2s}
+.secao--branca .mod{background:var(--be)}
+.mod svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.mod:hover{transform:translateY(-2px)}
+.mod:hover svg{transform:translateX(3px)}
+.ficha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:48px}
+.ficha--so{grid-template-columns:1fr;max-width:860px;margin-inline:auto}
+.ficha__foto{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#dfe5e1;position:sticky;top:calc(var(--topo) + 32px)}
+.ficha__foto img{width:100%;height:100%;object-fit:cover}
+.ficha dl{margin:0;border-top:1px solid rgba(15,50,38,.16);text-align:left}
+.ficha dl>div{display:grid;grid-template-columns:minmax(130px,2fr) 5fr;gap:20px;padding:15px 0;border-bottom:1px solid rgba(15,50,38,.16)}
+.ficha dt{font-family:var(--tit);font-size:16px;color:var(--vm)}
+.ficha dd{margin:0;font-size:16px}
+.ficha__fonte{font-size:14px;opacity:.7;margin-top:18px;text-align:left}
+
 /* ponte do WhatsApp e 404 */
 body.escura{background:var(--ve);color:var(--be)}
 .ponte{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:40px var(--gut)}
@@ -293,6 +310,10 @@ body.escura{background:var(--ve);color:var(--be)}
   .migalha{justify-content:center}
   .blocos,.blocos--4{grid-template-columns:1fr;gap:14px;margin-top:36px}
   .bloco{display:flex;flex-direction:column;align-items:center}
+  .ficha{grid-template-columns:1fr;gap:28px}
+  .ficha__foto{position:static}
+  .ficha dl>div{grid-template-columns:1fr;gap:4px}
+  .mod{font-size:17px;padding:14px 22px}
   .rodape{text-align:center}
   .rodape__grade{grid-template-columns:1fr;gap:36px;justify-items:center}
   .rodape p{margin-inline:auto}
