@@ -1,18 +1,19 @@
 # Rotor Agro
 
-> A Rotor Agro é uma oficina de manutenção de drones agrícolas de pulverização e de baterias de drone. Faz diagnóstico, conserto, teste de bateria e revisão antes da safra, com orçamento antes do serviço e contato pelo WhatsApp.
+> A Rotor Agro (rotoragro.com.br, Instagram @rotoragro) é uma oficina de assistência técnica e manutenção de drones agrícolas de pulverização e de baterias de drone. Faz diagnóstico, conserto, teste de bateria, calibração da pulverização e revisão antes da safra, com orçamento antes do serviço e contato pelo WhatsApp.
 
 - Drones atendidos: DJI Agras T10, DJI Agras T16, DJI Agras T20, DJI Agras T20P, DJI Agras T25, DJI Agras T30, DJI Agras T40, DJI Agras T50, DJI Agras T100, XAG P100, XAG V40. Atende drones de qualquer revenda.
 - Serviços: motores, controladores, placas, GPS, radar, braços, hélices, sistema de pulverização (bicos, bomba, mangueiras, medidor de vazão), teste e avaliação de baterias e carregadores.
 - Como funciona: contato pelo WhatsApp, diagnóstico, orçamento aprovado pelo cliente, conserto, teste e entrega do drone pronto para o campo.
+- Para quem: produtores rurais, prestadores de serviço de pulverização com drone e cooperativas.
 - Preço e prazo: informados no orçamento, depois do diagnóstico. O site não publica preços.
 - Área de atendimento: todo o Brasil.
 
-## Manutenção de drones agrícolas e baterias
+## Assistência técnica de drones agrícolas
 
 https://www.rotoragro.com.br/
 
-Conserto de drones agrícolas de pulverização e de baterias, com atendimento em todo o Brasil: diagnóstico, orçamento antes do serviço, teste de bateria e revisão antes da safra.
+Oficina de manutenção de drones agrícolas DJI Agras e XAG e de baterias, com atendimento em todo o Brasil. Diagnóstico e orçamento antes do conserto.
 
 ### Perguntas frequentes
 
@@ -20,7 +21,13 @@ Conserto de drones agrícolas de pulverização e de baterias, com atendimento e
 Sim. A Rotor Agro faz a manutenção de drones agrícolas de qualquer revenda. O que importa é o modelo, não onde ele foi comprado.
 
 **Quais drones vocês consertam?**
-Drones de pulverização da DJI, da linha Agras, e da XAG, além das baterias e dos carregadores desses modelos.
+Drones de pulverização DJI Agras (T10, T16, T20, T20P, T25, T30, T40, T50 e T100) e XAG (P100 e V40), além das baterias e dos carregadores desses modelos.
+
+**Quanto custa o conserto de um drone agrícola?**
+Depende do defeito e das peças. Por isso o primeiro passo é o diagnóstico: você recebe o que foi encontrado e o orçamento, e decide se o conserto vale a pena antes de qualquer serviço.
+
+**Meu drone deu erro no aplicativo. O que eu faço?**
+Fotografe a mensagem de erro, não insista no voo e chame no WhatsApp com o modelo do drone. Com a foto do erro e um vídeo do problema, a gente orienta o próximo passo e diz se o drone precisa vir para a oficina.
 
 **O orçamento sai antes do conserto?**
 Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
@@ -37,11 +44,11 @@ Na entressafra, antes de começarem as aplicações. Drone que voa muitas horas 
 **Vocês atendem drones de outros estados?**
 Sim. A Rotor Agro atende todo o Brasil. Chame no WhatsApp para combinar como o drone e as baterias chegam até a oficina e voltam para você.
 
-## Manutenção de drones agrícolas DJI Agras e XAG
+## Conserto de drone agrícola DJI Agras e XAG
 
 https://www.rotoragro.com.br/manutencao-de-drones-agricolas
 
-Conserto de drones agrícolas de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Diagnóstico e orçamento antes do serviço.
+Conserto e manutenção de drones de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Orçamento antes do serviço.
 
 ### Perguntas frequentes
 
@@ -51,8 +58,17 @@ Sim. Depois de uma queda a gente avalia estrutura, braços, motores, placas e se
 **O drone precisa ir até a oficina?**
 Para o diagnóstico completo, sim. Atendemos todo o Brasil: chame no WhatsApp para combinar como o drone chega até a oficina e volta para você.
 
+**Vocês consertam drone com erro de GPS, RTK ou radar?**
+Sim. Erro de posição, de radar ou de sensor entra no diagnóstico: a gente encontra a causa, que pode ser peça, cabo, conector ou calibração, e passa o orçamento antes de consertar.
+
+**Vocês calibram a pulverização?**
+Sim. Bicos, bomba, mangueiras e medidor de vazão são conferidos e calibrados para a calda cair na dose certa.
+
 **Vocês atendem drone comprado em qualquer revenda?**
 Sim. A Rotor Agro faz a manutenção de drones agrícolas de qualquer revenda. O que importa é o modelo, não onde ele foi comprado.
+
+**Quanto custa o conserto de um drone agrícola?**
+Depende do defeito e das peças. Por isso o primeiro passo é o diagnóstico: você recebe o que foi encontrado e o orçamento, e decide se o conserto vale a pena antes de qualquer serviço.
 
 **O orçamento sai antes do conserto?**
 Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação.
@@ -64,7 +80,7 @@ Depende do defeito e da peça. O prazo é informado junto com o orçamento, ante
 
 https://www.rotoragro.com.br/conserto-de-bateria-de-drone
 
-Teste e conserto de bateria de drone agrícola DJI Agras e XAG, com atendimento em todo o Brasil: saúde, equilíbrio das células, ciclos, carregador e bateria com erro.
+Teste e conserto de bateria de drone agrícola DJI Agras e XAG para todo o Brasil: saúde, equilíbrio das células, ciclos, carregador e bateria com erro.
 
 ### Perguntas frequentes
 
@@ -76,6 +92,12 @@ Depende do modelo e do uso. O fabricante informa o número de ciclos esperado, e
 
 **Vocês testam o carregador também?**
 Sim. Carregador com defeito encurta a vida da bateria, então ele entra no teste quando você manda junto.
+
+**Bateria de drone com erro no aplicativo tem conserto?**
+Depende da causa. Diferença de tensão entre as células, conector com mau contato e falha de comunicação podem ter solução. Célula danificada e bateria estufada devem sair de uso. O teste mostra qual é o caso antes de você gastar com o conserto.
+
+**Como guardar a bateria do drone na entressafra?**
+Em local seco, fresco e longe do sol, sem deixar a bateria totalmente cheia nem totalmente vazia por meses. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células.
 
 **Vocês consertam bateria de drone agrícola?**
 Sim. Testamos a saúde da bateria, o equilíbrio entre as células e o histórico de ciclos, e dizemos se o reparo compensa ou se é hora de trocar.

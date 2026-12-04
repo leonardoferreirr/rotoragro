@@ -57,13 +57,17 @@ SINAIS = [("A autonomia cai.", "O drone cobre menos hectares com a mesma carga."
 
 FAQ_HOME = [
     ("Vocês atendem drone comprado em qualquer revenda?", "Sim. A Rotor Agro faz a manutenção de drones agrícolas de qualquer revenda. O que importa é o modelo, não onde ele foi comprado."),
-    ("Quais drones vocês consertam?", "Drones de pulverização da DJI, da linha Agras, e da XAG, além das baterias e dos carregadores desses modelos."),
+    ("Quais drones vocês consertam?", "Drones de pulverização DJI Agras (" + ", ".join(m.split()[-1] for m in MODELOS if m.startswith("DJI"))[::-1].replace(" ,", " e ", 1)[::-1] + ") e XAG (" + " e ".join(m.split()[-1] for m in MODELOS if m.startswith("XAG")) + "), além das baterias e dos carregadores desses modelos."),
+    ("Quanto custa o conserto de um drone agrícola?", "Depende do defeito e das peças. Por isso o primeiro passo é o diagnóstico: você recebe o que foi encontrado e o orçamento, e decide se o conserto vale a pena antes de qualquer serviço."),
+    ("Meu drone deu erro no aplicativo. O que eu faço?", "Fotografe a mensagem de erro, não insista no voo e chame no WhatsApp com o modelo do drone. Com a foto do erro e um vídeo do problema, a gente orienta o próximo passo e diz se o drone precisa vir para a oficina."),
     ("O orçamento sai antes do conserto?", "Sim. Primeiro vem o diagnóstico, depois o orçamento. O conserto só começa com a sua aprovação."),
     ("Quanto tempo demora?", "Depende do defeito e da peça. O prazo é informado junto com o orçamento, antes de você aprovar o serviço."),
     ("Vocês consertam bateria de drone agrícola?", "Sim. Testamos a saúde da bateria, o equilíbrio entre as células e o histórico de ciclos, e dizemos se o reparo compensa ou se é hora de trocar."),
     ("Quando é melhor fazer a revisão do drone?", "Na entressafra, antes de começarem as aplicações. Drone que voa muitas horas por dia também pede uma revisão no meio da safra."),
     ("Vocês atendem drones de outros estados?", "Sim. A Rotor Agro atende todo o Brasil. Chame no WhatsApp para combinar como o drone e as baterias chegam até a oficina e voltam para você."),
 ]
+
+P = type("Perguntas", (dict,), {"__missing__": lambda self, k: next(x for x in FAQ_HOME if x[0].startswith(k))})()
 
 
 def abertura():
@@ -87,7 +91,7 @@ def servicos():
     cards = "".join(f'''<a class="card" href="{u}" style="--i:{i}"><div class="card__foto">{foto(n, alt, "(max-width:900px) 88vw, 300px")}</div>
 <div class="card__txt"><h3>{t}</h3><p>{d}</p><span class="card__mais">Saber mais {SETA}</span></div></a>''' for i, (n, t, d, u, alt) in enumerate(SERVICOS))
     return f'''<section class="secao" id="servicos"><div class="wrap servicos">
-<div class="servicos__tit">{tit("O que a gente", "conserta", cls="tit tit--1l")}<p class="sub">Drone, bateria e sistema de pulverização{", " + REVENDA if REVENDA else ""}. Você manda o problema e a gente diz o que é.</p>{btn("Falar com a oficina", zap_link("servicos"), "escuro", "zap")}</div>
+<div class="servicos__tit">{tit("O que a gente", "conserta", cls="tit tit--1l")}<p class="sub">Assistência técnica para drone, bateria e sistema de pulverização{", " + REVENDA if REVENDA else ""}. Você manda o problema e a gente diz o que é.</p>{btn("Falar com a oficina", zap_link("servicos"), "escuro", "zap")}</div>
 <div class="pilha">{cards}</div></div></section>'''
 
 
@@ -131,8 +135,8 @@ def home():
     corpo = abertura() + servicos() + como() + bateria3d() + revisao() + modelos() + perguntas_html(FAQ_HOME) + chamada(
         "Mande o modelo", "e o problema", "No WhatsApp a gente responde com o próximo passo e o orçamento.", "final")
     lds = ld(site_ld()) + ld(faq_ld(FAQ_HOME)) + ld(servico_ld("Manutenção de drones agrícolas e baterias", "/", DESC_ORG))
-    return pagina("Manutenção de drones agrícolas e baterias | Rotor Agro",
-                  "Conserto de drones agrícolas de pulverização e de baterias, com atendimento em todo o Brasil: diagnóstico, orçamento antes do serviço, teste de bateria e revisão antes da safra.",
+    return pagina("Assistência técnica de drones agrícolas | Rotor Agro",
+                  "Oficina de manutenção de drones agrícolas DJI Agras e XAG e de baterias, com atendimento em todo o Brasil. Diagnóstico e orçamento antes do conserto.",
                   corpo, "/", lds, classe="home", preload='<link rel="preload" as="image" href="/assets/img/lavoura-inicio-1600.webp" media="(min-width:701px)" fetchpriority="high"><link rel="preload" as="image" href="/assets/img/lavoura-inicio-vertical.webp" media="(max-width:700px)" fetchpriority="high">')
 
 
@@ -159,7 +163,9 @@ DEFEITOS_DRONE = [
 FAQ_DRONE = [
     ("Vocês consertam drone que caiu?", "Sim. Depois de uma queda a gente avalia estrutura, braços, motores, placas e sensores e passa o orçamento antes de consertar."),
     ("O drone precisa ir até a oficina?", "Para o diagnóstico completo, sim. Atendemos todo o Brasil: chame no WhatsApp para combinar como o drone chega até a oficina e volta para você."),
-    FAQ_HOME[0], FAQ_HOME[2], FAQ_HOME[3],
+    ("Vocês consertam drone com erro de GPS, RTK ou radar?", "Sim. Erro de posição, de radar ou de sensor entra no diagnóstico: a gente encontra a causa, que pode ser peça, cabo, conector ou calibração, e passa o orçamento antes de consertar."),
+    ("Vocês calibram a pulverização?", "Sim. Bicos, bomba, mangueiras e medidor de vazão são conferidos e calibrados para a calda cair na dose certa."),
+    *(P[q] for q in ("Vocês atendem drone comprado", "Quanto custa", "O orçamento sai", "Quanto tempo")),
 ]
 
 
@@ -167,9 +173,9 @@ def pag_drone():
     corpo = cabeca("Manutenção de", "drones agrícolas", f"Conserto de drones de pulverização DJI Agras e XAG{', ' + REVENDA if REVENDA else ''}, com atendimento em todo o Brasil. Diagnóstico primeiro, orçamento antes de mexer e teste antes de devolver.", "pagina-drone", "Manutenção de drones agrícolas", "oficina", "Bancada da oficina com um drone agrícola em conserto")
     corpo += f'''<section class="secao"><div class="wrap">{tit("Os defeitos que mais", "chegam na oficina")}{lista_blocos(DEFEITOS_DRONE)}</div></section>'''
     corpo += como() + revisao() + perguntas_html(FAQ_DRONE) + chamada("Seu drone", "está parado?", "Mande o modelo e o que está acontecendo. Um vídeo do erro já ajuda no diagnóstico.", "pagina-drone-final")
-    desc = "Conserto de drones agrícolas de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Diagnóstico e orçamento antes do serviço."
+    desc = "Conserto e manutenção de drones de pulverização DJI Agras e XAG para todo o Brasil: motores, placas, GPS, radar, bicos e peças. Orçamento antes do serviço."
     lds = ld(servico_ld("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas", desc)) + ld(faq_ld(FAQ_DRONE)) + ld(migalhas_ld([("Início", "/"), ("Manutenção de drones agrícolas", "/manutencao-de-drones-agricolas")]))
-    return pagina("Manutenção de drones agrícolas DJI Agras e XAG | Rotor Agro", desc, corpo, "/manutencao-de-drones-agricolas", lds)
+    return pagina("Conserto de drone agrícola DJI Agras e XAG | Rotor Agro", desc, corpo, "/manutencao-de-drones-agricolas", lds)
 
 
 TESTE_BATERIA = [
@@ -182,7 +188,9 @@ FAQ_BATERIA = [
     ("Bateria estufada tem conserto?", "Na maioria dos casos, não vale o risco. A bateria estufada deve sair de uso. A gente avalia e orienta o descarte correto."),
     ("Quanto dura uma bateria de drone agrícola?", "Depende do modelo e do uso. O fabricante informa o número de ciclos esperado, e o teste mostra quanto da vida útil ainda resta."),
     ("Vocês testam o carregador também?", "Sim. Carregador com defeito encurta a vida da bateria, então ele entra no teste quando você manda junto."),
-    FAQ_HOME[4], FAQ_HOME[2],
+    ("Bateria de drone com erro no aplicativo tem conserto?", "Depende da causa. Diferença de tensão entre as células, conector com mau contato e falha de comunicação podem ter solução. Célula danificada e bateria estufada devem sair de uso. O teste mostra qual é o caso antes de você gastar com o conserto."),
+    ("Como guardar a bateria do drone na entressafra?", "Em local seco, fresco e longe do sol, sem deixar a bateria totalmente cheia nem totalmente vazia por meses. Antes de voltar ao campo, vale testar a saúde e o equilíbrio das células."),
+    *(P[q] for q in ("Vocês consertam bateria", "O orçamento sai")),
 ]
 
 
@@ -190,6 +198,6 @@ def pag_bateria():
     corpo = cabeca("Teste e conserto de", "bateria de drone", "Antes de comprar uma bateria nova, descubra quanto ainda resta da que você tem. Teste de saúde, equilíbrio das células e avaliação de bateria com erro.", "pagina-bateria", "Bateria de drone", "bateria", "Bateria de drone agrícola sendo testada com multímetro")
     corpo += f'''<section class="secao"><div class="wrap">{tit("O que o teste", "mostra")}{lista_blocos(TESTE_BATERIA, "blocos blocos--4")}</div></section>'''
     corpo += bateria3d(titulo=True) + perguntas_html(FAQ_BATERIA) + chamada("Baterias", "durando pouco?", "Mande quantas baterias são e o modelo do drone. A gente combina o teste.", "pagina-bateria-final")
-    desc = "Teste e conserto de bateria de drone agrícola DJI Agras e XAG, com atendimento em todo o Brasil: saúde, equilíbrio das células, ciclos, carregador e bateria com erro."
+    desc = "Teste e conserto de bateria de drone agrícola DJI Agras e XAG para todo o Brasil: saúde, equilíbrio das células, ciclos, carregador e bateria com erro."
     lds = ld(servico_ld("Teste e conserto de bateria de drone agrícola", "/conserto-de-bateria-de-drone", desc)) + ld(faq_ld(FAQ_BATERIA)) + ld(migalhas_ld([("Início", "/"), ("Bateria de drone", "/conserto-de-bateria-de-drone")]))
     return pagina("Teste e conserto de bateria de drone agrícola | Rotor Agro", desc, corpo, "/conserto-de-bateria-de-drone", lds)

@@ -13,15 +13,16 @@ sys.path.insert(0, str(RAIZ / "tools"))
 import drone
 
 # ------------------------------------------------------------------ dados do cliente
-# Tudo que depende do cliente fica aqui. Enquanto INDEXAR for False, o site fica fora do Google.
+# Tudo que depende do cliente fica aqui. Com INDEXAR em False, o site sai do Google (noindex em todas as páginas).
 DOMINIO = "https://www.rotoragro.com.br"
-INDEXAR = False            # ligar quando entrarem cidade, WhatsApp e as confirmações abaixo
+INDEXAR = True             # ligado em 04/12/2026, com o domínio e o WhatsApp no ar
 WHATSAPP = "553498075555"  # como o WhatsApp mostra a conta (+55 34 9807-5555); vazio, os botões levam a uma página que aponta para o Instagram
 TEL_VER = "(34) 99807-5555"  # número do celular com o 9 na frente, como aparece escrito
 INSTAGRAM = "https://www.instagram.com/rotoragro"
 CIDADE = ""                # opcional: cidade da oficina, ex.: "Uberlândia, MG"
 ABRANGENCIA = "todo o Brasil"   # o atendimento é nacional: o drone vem até a oficina
 GTM_ID = ""
+INDEXNOW = "5b0edd1a7994bc06aaa584adadb177d2"  # chave do IndexNow (Bing e outros buscadores); o arquivo <chave>.txt vai na raiz
 # [A CONFIRMAR] com o cliente: cada uma dessas afirmações aparece no site
 ATENDE_QUALQUER_REVENDA = True
 MODELOS = ["DJI Agras T10", "DJI Agras T16", "DJI Agras T20", "DJI Agras T20P", "DJI Agras T25", "DJI Agras T30",
@@ -101,10 +102,17 @@ def org_schema():
     d = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": ORG_ID, "name": "Rotor Agro", "alternateName": ["Rotoragro", "rotoragro"],
          "url": DOMINIO + "/", "logo": DOMINIO + "/assets/img/icone-180.png", "image": DOMINIO + "/assets/img/og-rotoragro.jpg",
          "description": DESC_ORG, "sameAs": [INSTAGRAM], "priceRange": "Sob orçamento",
-         "knowsAbout": ["Manutenção de drones agrícolas", "Conserto de drone de pulverização", "Teste e conserto de bateria de drone", "Revisão de drone antes da safra", "DJI Agras", "XAG"]}
+         "knowsAbout": ["Assistência técnica de drones agrícolas", "Manutenção de drones agrícolas", "Conserto de drone de pulverização",
+                        "Teste e conserto de bateria de drone agrícola", "Calibração do sistema de pulverização", "Revisão de drone antes da safra",
+                        *MODELOS]}
     if WHATSAPP:
         d["telephone"] = "+" + WHATSAPP
+        d["contactPoint"] = {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+" + WHATSAPP, "url": "https://wa.me/" + WHATSAPP,
+                             "areaServed": "BR", "availableLanguage": "Portuguese"}
     d["areaServed"] = {"@type": "Country", "name": "Brasil"}
+    d["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Serviços da Rotor Agro", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@id": DOMINIO + r + "#servico"}} for r in ("/manutencao-de-drones-agricolas", "/conserto-de-bateria-de-drone")]
+        + [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Revisão de drone agrícola antes da safra", "url": DOMINIO + "/#revisao"}}]}
     if CIDADE:
         cid, uf = [x.strip() for x in CIDADE.split(",")]
         d["address"] = {"@type": "PostalAddress", "addressLocality": cid, "addressRegion": uf, "addressCountry": "BR"}
@@ -118,7 +126,16 @@ def site_ld():
 
 def servico_ld(nome, rota, desc):
     return {"@context": "https://schema.org", "@type": "Service", "@id": DOMINIO + rota + "#servico", "name": nome, "serviceType": nome,
-            "url": DOMINIO + rota, "description": desc, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Brasil"}}
+            "url": DOMINIO + rota, "description": desc, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Brasil"},
+            "category": "Manutenção de drones agrícolas",
+            "audience": {"@type": "BusinessAudience", "audienceType": "Produtores rurais, prestadores de serviço de pulverização e cooperativas"}}
+
+
+def pagina_ld(rota, titulo, desc):
+    return {"@context": "https://schema.org", "@type": "WebPage", "@id": DOMINIO + rota + "#pagina", "url": DOMINIO + rota, "name": titulo,
+            "description": desc, "inLanguage": "pt-BR", "isPartOf": {"@id": DOMINIO + "/#site"}, "about": {"@id": ORG_ID},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": DOMINIO + "/assets/img/og-rotoragro.jpg", "width": 1200, "height": 630},
+            "dateModified": date.today().isoformat()}
 
 
 def faq_ld(faq):
@@ -166,7 +183,7 @@ def rodape():
     regiao = (f"Oficina em {CIDADE}, com atendimento em {ABRANGENCIA}." if CIDADE else f"Atendimento em {ABRANGENCIA}, para produtores, prestadores de serviço de pulverização e cooperativas.")
     return f'''<footer class="rodape"><div class="wrap">
 <div class="rodape__grade">
-<div><img class="rodape__logo" src="/assets/img/logo-horizontal-sobre-escuro.svg" width="240" height="25" alt="Rotor Agro" loading="lazy"><p>Manutenção de drones agrícolas e baterias. {regiao}</p></div>
+<div><img class="rodape__logo" src="/assets/img/logo-horizontal-sobre-escuro.svg" width="240" height="25" alt="Rotor Agro" loading="lazy"><p>A Rotor Agro é uma oficina de assistência técnica para drones agrícolas e baterias. {regiao}</p></div>
 <div><p class="rodape__tit">Serviços</p><ul><li><a href="/manutencao-de-drones-agricolas">Manutenção de drones agrícolas</a></li><li><a href="/conserto-de-bateria-de-drone">Teste e conserto de bateria</a></li><li><a href="/#revisao">Revisão antes da safra</a></li><li><a href="/#perguntas">Perguntas frequentes</a></li></ul></div>
 <div><p class="rodape__tit">Contato</p><ul><li><a href="{zap_link("rodape")}">WhatsApp{" " + TEL_VER if TEL_VER else ""}</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @rotoragro</a></li></ul></div>
 </div>
@@ -200,7 +217,7 @@ def pagina(titulo, desc, corpo, rota="/", extra_ld="", robots=None, casca=True, 
 <script>document.documentElement.classList.add('js')</script>
 {gtm_head()}
 <style>{css}</style>
-{ld(org_schema())}{extra_ld}
+{ld(org_schema())}{"" if robots.startswith("noindex") else ld(pagina_ld(rota, titulo, desc))}{extra_ld}
 </head>
 <body class="{classe}" data-b3d="/assets/js/bateria3d.js?v={hash_de(JS3D)}">
 {SPRITE}
@@ -267,11 +284,13 @@ def guia_ia(paginas, rotas):
         desc = unescape(re.search(r'<meta name="description" content="(.*?)"', h)[1])
         blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
         return titulo, desc, [(q["name"], q["acceptedAnswer"]["text"]) for b in blocos if b["@type"] == "FAQPage" for q in b["mainEntity"]]
-    resumo = ("# Rotor Agro\n\n> A Rotor Agro é uma oficina de manutenção de drones agrícolas de pulverização e de baterias de drone. "
-              "Faz diagnóstico, conserto, teste de bateria e revisão antes da safra, com orçamento antes do serviço e contato pelo WhatsApp.\n")
+    resumo = ("# Rotor Agro\n\n> A Rotor Agro (rotoragro.com.br, Instagram @rotoragro) é uma oficina de assistência técnica e manutenção de drones agrícolas "
+              "de pulverização e de baterias de drone. Faz diagnóstico, conserto, teste de bateria, calibração da pulverização e revisão antes da safra, "
+              "com orçamento antes do serviço e contato pelo WhatsApp.\n")
     fatos = [f"Drones atendidos: {', '.join(MODELOS)}." + (" Atende drones de qualquer revenda." if ATENDE_QUALQUER_REVENDA else ""),
              "Serviços: motores, controladores, placas, GPS, radar, braços, hélices, sistema de pulverização (bicos, bomba, mangueiras, medidor de vazão), teste e avaliação de baterias e carregadores.",
              "Como funciona: contato pelo WhatsApp, diagnóstico, orçamento aprovado pelo cliente, conserto, teste e entrega do drone pronto para o campo.",
+             "Para quem: produtores rurais, prestadores de serviço de pulverização com drone e cooperativas.",
              "Preço e prazo: informados no orçamento, depois do diagnóstico. O site não publica preços."]
     fatos.append(f"Área de atendimento: {ABRANGENCIA}." + (f" Oficina em {CIDADE}." if CIDADE else ""))
     contato = "\n## Contato\n\n" + (f"- WhatsApp: {TEL_VER}\n" if TEL_VER else "") + f"- Instagram: {INSTAGRAM}\n- Site: {DOMINIO}/\n"
@@ -302,6 +321,8 @@ def main():
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                       + "".join(f"<url><loc>{DOMINIO}{r}</loc><lastmod>{hoje}</lastmod></url>" for r in rotas) + "</urlset>\n")
     (RAIZ / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if INDEXAR else "Disallow:\n") + f"\nSitemap: {DOMINIO}/sitemap.xml\n")
+    if INDEXNOW:
+        (RAIZ / f"{INDEXNOW}.txt").write_text(INDEXNOW)
     guia_ia(paginas, rotas)
     print(f"  {len(paginas)} páginas  site.js v={hash_de(JS)}  indexar={INDEXAR}  home={len(paginas['index.html']) // 1024} KB")
 
